@@ -8,8 +8,8 @@ on:
         required: false
         type: string
   schedule:
-    # 每天北京时间 07:30 自动更新（对应 UTC 23:30）
-    - cron: "30 23 * * *"
+    # 每天北京时间 07:12 自动更新（对应 UTC 23:12，错开整点/半点队列拥堵，确保 07:30 前就绪）
+    - cron: "12 23 * * *"
 
 permissions:
   contents: write
