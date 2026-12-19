@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<opml version="2.0">
+  <head>
+    <title>Signal Desk - First-Hand English Feeds</title>
+    <dateCreated>Sat, 19 Dec 2026 12:12:34 GMT</dateCreated>
+  </head>
+  <body>
+    <outline text="AI 与高维工程" title="AI 与高维工程">
+      <outline type="rss" text="Hacker News Front Page" title="Hacker News Front Page" xmlUrl="https://hnrss.org/frontpage?points=120" htmlUrl="https://news.ycombinator.com" description="全球工程师与科技圈一手热点风向标，评论区纠偏能力极强。" />
+      <outline type="rss" text="Simon Willison's Weblog" title="Simon Willison's Weblog" xmlUrl="https://simonwillison.net/atom/everything/" htmlUrl="https://simonwillison.net" description="Django 联合创始人维护的 AI 实验笔记，新模型/新工具发布后几小时内给出务实评测。" />
+      <outline type="rss" text="Latent Space" title="Latent Space" xmlUrl="https://www.latent.space/feed" htmlUrl="https://www.latent.space" description="AI 工程圈标杆专栏，聚焦 Agent 架构、评测体系与一线建造者访谈。" />
+      <outline type="rss" text="The Pragmatic Engineer" title="The Pragmatic Engineer" xmlUrl="https://newsletter.pragmaticengineer.com/feed" htmlUrl="https://newsletter.pragmaticengineer.com" description="订阅量最高的软件工程专栏，洞察大厂如何被 AI 重塑研发组织与工程师角色。" />
+      <outline type="rss" text="Interconnects (Nathan Lambert)" title="Interconnects (Nathan Lambert)" xmlUrl="https://www.interconnects.ai/feed" htmlUrl="https://www.interconnects.ai" description="深度解读开源/闭源大模型竞争格局、后训练范式与研究前沿。" />
+      <outline type="rss" text="OpenAI News" title="OpenAI News" xmlUrl="https://openai.com/news/rss.xml" htmlUrl="https://openai.com/news" description="OpenAI 官方一手发布与能力演进公告。" />
+      <outline type="rss" text="Google DeepMind Blog" title="Google DeepMind Blog" xmlUrl="https://deepmind.google/blog/rss.xml" htmlUrl="https://deepmind.google/blog" description="Google DeepMind 官方研究与突破性模型发布。" />
+      <outline type="rss" text="Hugging Face Blog" title="Hugging Face Blog" xmlUrl="https://huggingface.co/blog/feed.xml" htmlUrl="https://huggingface.co/blog" description="全球开源 AI 生态的一手动态、新框架与工具发布。" />
+      <outline type="rss" text="MIT Technology Review" title="MIT Technology Review" xmlUrl="https://www.technologyreview.com/feed/" htmlUrl="https://www.technologyreview.com" description="MIT 科技评论，从产业与社会高维视角报道前沿科技变化。" />
+    </outline>
+    <outline text="独立产品与商业" title="独立产品与商业">
+      <outline type="rss" text="Lenny's Newsletter" title="Lenny's Newsletter" xmlUrl="https://www.lennysnewsletter.com/feed" htmlUrl="https://www.lennysnewsletter.com" description="全球顶级产品与增长专栏，补齐程序员从写代码到做产品、懂用户的视角。" />
+      <outline type="rss" text="The Bootstrapped Founder" title="The Bootstrapped Founder" xmlUrl="https://thebootstrappedfounder.com/feed/" htmlUrl="https://thebootstrappedfounder.com" description="专注不融资、一人公司与独立开发者的实战经验和商业心法。" />
+      <outline type="rss" text="Not Boring" title="Not Boring" xmlUrl="https://www.notboring.co/feed" htmlUrl="https://www.notboring.co" description="高密度商业战略与新兴科技公司拆解长文，拓展商业模式想象力。" />
+      <outline type="rss" text="Benedict Evans" title="Benedict Evans" xmlUrl="https://www.ben-evans.com/benedictevans?format=rss" htmlUrl="https://www.ben-evans.com" description="老牌科技战略分析师，擅长用宏观产业框架看清 AI 周期与平台变迁。" />
+      <outline type="rss" text="The Generalist" title="The Generalist" xmlUrl="https://www.generalist.com/feed" htmlUrl="https://www.generalist.com" description="深度剖析全球科技巨头、创始人与新兴产业的商业叙事。" />
+      <outline type="rss" text="Paul Graham Essays" title="Paul Graham Essays" xmlUrl="http://www.aaronsw.com/2002/feeds/pgessays.rss" htmlUrl="https://paulgraham.com" description="YC 创始人随笔，关于创造财富、发现创业点子与独立思考的常青源头。" />
+      <outline type="rss" text="A Smart Bear (Jason Cohen)" title="A Smart Bear (Jason Cohen)" xmlUrl="https://longform.asmartbear.com/index.xml" htmlUrl="https://longform.asmartbear.com" description="WP Engine 创始人长文，深度拆解自举 SaaS 定价、单位经济模型、定位与退出策略。" />
+      <outline type="rss" text="Levels.io (Pieter Levels)" title="Levels.io (Pieter Levels)" xmlUrl="https://levels.io/rss/" htmlUrl="https://levels.io" description="全球知名独立开发者，一手分享一人公司 AI 产品、公开营收变现与快速试错实战。" />
+      <outline type="rss" text="Tomasz Tunguz" title="Tomasz Tunguz" xmlUrl="https://tomtunguz.com/index.xml" htmlUrl="https://tomtunguz.com" description="用真实基准数据拆解 SaaS 定价权、获客效率、ARR 增长与商业模式演变。" />
+      <outline type="rss" text="Bits about Money (Patrick McKenzie)" title="Bits about Money (Patrick McKenzie)" xmlUrl="https://www.bitsaboutmoney.com/archive/rss/" htmlUrl="https://www.bitsaboutmoney.com" description="patio11 撰写，讲透全球支付清算、SaaS 收费机制、拒付与互联网变现底层逻辑。" />
+      <outline type="rss" text="Justin Jackson" title="Justin Jackson" xmlUrl="https://justinjackson.ca/feed/" htmlUrl="https://justinjackson.ca" description="Transistor.fm 联合创始人，坦诚分享自举小团队选品、定价与可持续收入拆解。" />
+      <outline type="rss" text="Nathan Barry" title="Nathan Barry" xmlUrl="https://nathanbarry.com/feed/" htmlUrl="https://nathanbarry.com" description="Kit (ConvertKit) 创始人，以真实财报和数字拆解创作者经济与自举产品变现路径。" />
+      <outline type="rss" text="Product for Engineers (PostHog)" title="Product for Engineers (PostHog)" xmlUrl="https://newsletter.posthog.com/feed" htmlUrl="https://newsletter.posthog.com" description="专为工程师写的产品与增长专栏，覆盖定价实验、冷启动分发与产品驱动变现。" />
+    </outline>
+    <outline text="宏观与财富认知" title="宏观与财富认知">
+      <outline type="rss" text="Collaborative Fund (Morgan Housel)" title="Collaborative Fund (Morgan Housel)" xmlUrl="https://collabfund.com/feed.xml" htmlUrl="https://collabfund.com/blog" description="《金钱心理学》作者所在机构博客，探讨财富本质、风险与人性。" />
+      <outline type="rss" text="A Wealth of Common Sense" title="A Wealth of Common Sense" xmlUrl="https://awealthofcommonsense.com/feed/" htmlUrl="https://awealthofcommonsense.com" description="以数据和历史常识拆解市场周期、通胀、资产配置与个人理财误区。" />
+      <outline type="rss" text="The Diff" title="The Diff" xmlUrl="https://www.thediff.co/feed" htmlUrl="https://www.thediff.co" description="Byrne Hobart 撰写，连接金融市场、商业战略与科技资本拐点。" />
+      <outline type="rss" text="Net Interest" title="Net Interest" xmlUrl="https://www.netinterest.co/feed" htmlUrl="https://www.netinterest.co" description="深挖银行、资本市场与金融体系运作机制，看懂钱如何流动。" />
+      <outline type="rss" text="Exponential View" title="Exponential View" xmlUrl="https://www.exponentialview.co/feed" htmlUrl="https://www.exponentialview.co" description="追踪指数级技术变革对全球经济、就业与产业格局的结构性影响。" />
+      <outline type="rss" text="Apricitas Economics" title="Apricitas Economics" xmlUrl="https://www.apricitas.io/feed" htmlUrl="https://www.apricitas.io" description="Joey Politano 撰写的硬核宏观经济与产业数据专栏。" />
+      <outline type="rss" text="Federal Reserve Press" title="Federal Reserve Press" xmlUrl="https://www.federalreserve.gov/feeds/press_all.xml" htmlUrl="https://www.federalreserve.gov" description="美联储官方利率决议、金融监管与宏观政策一手公告。" />
+      <outline type="rss" text="Liberty Street Economics (NY Fed)" title="Liberty Street Economics (NY Fed)" xmlUrl="https://libertystreeteconomics.newyorkfed.org/feed/" htmlUrl="https://libertystreeteconomics.newyorkfed.org" description="纽约联储经济学家官方专栏，一手拆解利率传导、通胀、流动性与信贷周期。" />
+      <outline type="rss" text="BIS Central Bank Speeches" title="BIS Central Bank Speeches" xmlUrl="https://www.bis.org/doclist/cbspeeches.rss" htmlUrl="https://www.bis.org/cbspeeches/index.htm" description="国际清算银行汇总的全球央行行长演讲，直击利率周期与货币政策转向信号。" />
+      <outline type="rss" text="Wolf Street" title="Wolf Street" xmlUrl="https://wolfstreet.com/feed/" htmlUrl="https://wolfstreet.com" description="高频硬数据追踪美债收益率、美联储利率与缩表、通胀、楼市与债务周期。" />
+      <outline type="rss" text="Lyn Alden" title="Lyn Alden" xmlUrl="https://www.lynalden.com/feed/" htmlUrl="https://www.lynalden.com" description="顶级独立宏观分析长文，聚焦财政主导、主权债务、全球流动性与利率周期。" />
+      <outline type="rss" text="ECB Blog" title="ECB Blog" xmlUrl="https://www.ecb.europa.eu/rss/blog.html" htmlUrl="https://www.ecb.europa.eu/press/blog/html/index.en.html" description="欧洲央行官方博客，追踪欧元区利率政策、通胀演化与跨区域宏观视角。" />
+      <outline type="rss" text="Doomberg" title="Doomberg" xmlUrl="https://newsletter.doomberg.com/feed" htmlUrl="https://newsletter.doomberg.com" description="犀利的能源、大宗商品、工业供应链与宏观周期分析。" />
+      <outline type="rss" text="Real Investment Advice" title="Real Investment Advice" xmlUrl="https://realinvestmentadvice.com/feed/" htmlUrl="https://realinvestmentadvice.com" description="持续追踪美债利率、估值周期、企业盈利与宏观流动性拐点。" />
+    </outline>
+    <outline text="人文社科与视野" title="人文社科与视野">
+      <outline type="rss" text="Aeon" title="Aeon" xmlUrl="https://aeon.co/feed.rss" htmlUrl="https://aeon.co" description="全球顶级哲学、历史、心理与社会思想长文杂志。" />
+      <outline type="rss" text="Psyche" title="Psyche" xmlUrl="https://psyche.co/feed" htmlUrl="https://psyche.co" description="Aeon 姊妹刊，聚焦心理成长、人生意义与现代人的生活哲学。" />
+      <outline type="rss" text="The Honest Broker (Ted Gioia)" title="The Honest Broker (Ted Gioia)" xmlUrl="https://www.honest-broker.com/feed" htmlUrl="https://www.honest-broker.com" description="文化评论家与历史学家视角，剖析 AI 与算法时代的艺术、注意力与人类价值。" />
+      <outline type="rss" text="Astral Codex Ten" title="Astral Codex Ten" xmlUrl="https://www.astralcodexten.com/feed" htmlUrl="https://www.astralcodexten.com" description="极高密度的跨学科理性长文，涵盖社科、医学、AI 社会影响与书评。" />
+      <outline type="rss" text="Quanta Magazine" title="Quanta Magazine" xmlUrl="https://www.quantamagazine.org/feed/" htmlUrl="https://www.quantamagazine.org" description="顶级基础科学（数学、物理、生命科学、计算机理论）深度报道。" />
+      <outline type="rss" text="Nautilus" title="Nautilus" xmlUrl="https://nautil.us/feed/" htmlUrl="https://nautil.us" description="将科学与文化、历史、哲学交织在一起的高质感叙事长文。" />
+    </outline>
+  </body>
+</opml>

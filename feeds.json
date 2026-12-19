@@ -1,0 +1,448 @@
+{
+  "version": "1.0",
+  "categories": [
+    {
+      "id": "ai_engineering",
+      "label": "AI 与高维工程",
+      "description": "跟踪前沿模型能力边界、高维软件工程范式、Agent 框架与工具演进，过滤底层实现噪音。"
+    },
+    {
+      "id": "indie_business",
+      "label": "独立产品与商业",
+      "description": "聚焦独立开发者、一人公司、产品增长、商业模式与工资外收入的真实案例与打法。"
+    },
+    {
+      "id": "macro_wealth",
+      "label": "宏观与财富认知",
+      "description": "理解经济周期、资本流动、金融基础设施与高维金钱观，建立稳健的财富坐标系。"
+    },
+    {
+      "id": "humanities",
+      "label": "人文社科与视野",
+      "description": "通过哲学、历史、心理、文化与前沿科学长文，打开人生视野，寻找技术之外的意义坐标。"
+    }
+  ],
+  "feeds": [
+    {
+      "id": "hn-frontpage",
+      "category": "ai_engineering",
+      "name": "Hacker News Front Page",
+      "type": "hn_algolia",
+      "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=20",
+      "opml_url": "https://hnrss.org/frontpage?points=120",
+      "site": "https://news.ycombinator.com",
+      "enabled": true,
+      "note": "全球工程师与科技圈一手热点风向标，评论区纠偏能力极强。"
+    },
+    {
+      "id": "simon-willison",
+      "category": "ai_engineering",
+      "name": "Simon Willison's Weblog",
+      "type": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "site": "https://simonwillison.net",
+      "enabled": true,
+      "note": "Django 联合创始人维护的 AI 实验笔记，新模型/新工具发布后几小时内给出务实评测。"
+    },
+    {
+      "id": "latent-space",
+      "category": "ai_engineering",
+      "name": "Latent Space",
+      "type": "rss",
+      "url": "https://www.latent.space/feed",
+      "site": "https://www.latent.space",
+      "enabled": true,
+      "note": "AI 工程圈标杆专栏，聚焦 Agent 架构、评测体系与一线建造者访谈。"
+    },
+    {
+      "id": "pragmatic-engineer",
+      "category": "ai_engineering",
+      "name": "The Pragmatic Engineer",
+      "type": "rss",
+      "url": "https://newsletter.pragmaticengineer.com/feed",
+      "site": "https://newsletter.pragmaticengineer.com",
+      "enabled": true,
+      "note": "订阅量最高的软件工程专栏，洞察大厂如何被 AI 重塑研发组织与工程师角色。"
+    },
+    {
+      "id": "interconnects",
+      "category": "ai_engineering",
+      "name": "Interconnects (Nathan Lambert)",
+      "type": "rss",
+      "url": "https://www.interconnects.ai/feed",
+      "site": "https://www.interconnects.ai",
+      "enabled": true,
+      "note": "深度解读开源/闭源大模型竞争格局、后训练范式与研究前沿。"
+    },
+    {
+      "id": "openai-news",
+      "category": "ai_engineering",
+      "name": "OpenAI News",
+      "type": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "site": "https://openai.com/news",
+      "enabled": true,
+      "note": "OpenAI 官方一手发布与能力演进公告。"
+    },
+    {
+      "id": "deepmind-blog",
+      "category": "ai_engineering",
+      "name": "Google DeepMind Blog",
+      "type": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "site": "https://deepmind.google/blog",
+      "enabled": true,
+      "note": "Google DeepMind 官方研究与突破性模型发布。"
+    },
+    {
+      "id": "huggingface-blog",
+      "category": "ai_engineering",
+      "name": "Hugging Face Blog",
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "site": "https://huggingface.co/blog",
+      "enabled": true,
+      "note": "全球开源 AI 生态的一手动态、新框架与工具发布。"
+    },
+    {
+      "id": "mit-tech-review",
+      "category": "ai_engineering",
+      "name": "MIT Technology Review",
+      "type": "rss",
+      "url": "https://www.technologyreview.com/feed/",
+      "site": "https://www.technologyreview.com",
+      "enabled": true,
+      "note": "MIT 科技评论，从产业与社会高维视角报道前沿科技变化。"
+    },
+    {
+      "id": "lenny-newsletter",
+      "category": "indie_business",
+      "name": "Lenny's Newsletter",
+      "type": "rss",
+      "url": "https://www.lennysnewsletter.com/feed",
+      "site": "https://www.lennysnewsletter.com",
+      "enabled": true,
+      "note": "全球顶级产品与增长专栏，补齐程序员从写代码到做产品、懂用户的视角。"
+    },
+    {
+      "id": "bootstrapped-founder",
+      "category": "indie_business",
+      "name": "The Bootstrapped Founder",
+      "type": "rss",
+      "url": "https://thebootstrappedfounder.com/feed/",
+      "site": "https://thebootstrappedfounder.com",
+      "enabled": true,
+      "note": "专注不融资、一人公司与独立开发者的实战经验和商业心法。"
+    },
+    {
+      "id": "not-boring",
+      "category": "indie_business",
+      "name": "Not Boring",
+      "type": "rss",
+      "url": "https://www.notboring.co/feed",
+      "site": "https://www.notboring.co",
+      "enabled": true,
+      "note": "高密度商业战略与新兴科技公司拆解长文，拓展商业模式想象力。"
+    },
+    {
+      "id": "benedict-evans",
+      "category": "indie_business",
+      "name": "Benedict Evans",
+      "type": "rss",
+      "url": "https://www.ben-evans.com/benedictevans?format=rss",
+      "site": "https://www.ben-evans.com",
+      "enabled": true,
+      "note": "老牌科技战略分析师，擅长用宏观产业框架看清 AI 周期与平台变迁。"
+    },
+    {
+      "id": "the-generalist",
+      "category": "indie_business",
+      "name": "The Generalist",
+      "type": "rss",
+      "url": "https://www.generalist.com/feed",
+      "site": "https://www.generalist.com",
+      "enabled": true,
+      "note": "深度剖析全球科技巨头、创始人与新兴产业的商业叙事。"
+    },
+    {
+      "id": "paul-graham",
+      "category": "indie_business",
+      "name": "Paul Graham Essays",
+      "type": "rss",
+      "url": "http://www.aaronsw.com/2002/feeds/pgessays.rss",
+      "site": "https://paulgraham.com",
+      "enabled": true,
+      "note": "YC 创始人随笔，关于创造财富、发现创业点子与独立思考的常青源头。"
+    },
+    {
+      "id": "a-smart-bear",
+      "category": "indie_business",
+      "name": "A Smart Bear (Jason Cohen)",
+      "type": "rss",
+      "url": "https://longform.asmartbear.com/index.xml",
+      "site": "https://longform.asmartbear.com",
+      "enabled": true,
+      "note": "WP Engine 创始人长文，深度拆解自举 SaaS 定价、单位经济模型、定位与退出策略。"
+    },
+    {
+      "id": "levels-io",
+      "category": "indie_business",
+      "name": "Levels.io (Pieter Levels)",
+      "type": "rss",
+      "url": "https://levels.io/rss/",
+      "site": "https://levels.io",
+      "enabled": true,
+      "note": "全球知名独立开发者，一手分享一人公司 AI 产品、公开营收变现与快速试错实战。"
+    },
+    {
+      "id": "tomasz-tunguz",
+      "category": "indie_business",
+      "name": "Tomasz Tunguz",
+      "type": "rss",
+      "url": "https://tomtunguz.com/index.xml",
+      "site": "https://tomtunguz.com",
+      "enabled": true,
+      "note": "用真实基准数据拆解 SaaS 定价权、获客效率、ARR 增长与商业模式演变。"
+    },
+    {
+      "id": "bits-about-money",
+      "category": "indie_business",
+      "name": "Bits about Money (Patrick McKenzie)",
+      "type": "rss",
+      "url": "https://www.bitsaboutmoney.com/archive/rss/",
+      "site": "https://www.bitsaboutmoney.com",
+      "enabled": true,
+      "note": "patio11 撰写，讲透全球支付清算、SaaS 收费机制、拒付与互联网变现底层逻辑。"
+    },
+    {
+      "id": "justin-jackson",
+      "category": "indie_business",
+      "name": "Justin Jackson",
+      "type": "rss",
+      "url": "https://justinjackson.ca/feed/",
+      "site": "https://justinjackson.ca",
+      "enabled": true,
+      "note": "Transistor.fm 联合创始人，坦诚分享自举小团队选品、定价与可持续收入拆解。"
+    },
+    {
+      "id": "nathan-barry",
+      "category": "indie_business",
+      "name": "Nathan Barry",
+      "type": "rss",
+      "url": "https://nathanbarry.com/feed/",
+      "site": "https://nathanbarry.com",
+      "enabled": true,
+      "note": "Kit (ConvertKit) 创始人，以真实财报和数字拆解创作者经济与自举产品变现路径。"
+    },
+    {
+      "id": "posthog-newsletter",
+      "category": "indie_business",
+      "name": "Product for Engineers (PostHog)",
+      "type": "rss",
+      "url": "https://newsletter.posthog.com/feed",
+      "site": "https://newsletter.posthog.com",
+      "enabled": true,
+      "note": "专为工程师写的产品与增长专栏，覆盖定价实验、冷启动分发与产品驱动变现。"
+    },
+    {
+      "id": "collab-fund",
+      "category": "macro_wealth",
+      "name": "Collaborative Fund (Morgan Housel)",
+      "type": "rss",
+      "url": "https://collabfund.com/feed.xml",
+      "site": "https://collabfund.com/blog",
+      "enabled": true,
+      "note": "《金钱心理学》作者所在机构博客，探讨财富本质、风险与人性。"
+    },
+    {
+      "id": "wealth-common-sense",
+      "category": "macro_wealth",
+      "name": "A Wealth of Common Sense",
+      "type": "rss",
+      "url": "https://awealthofcommonsense.com/feed/",
+      "site": "https://awealthofcommonsense.com",
+      "enabled": true,
+      "note": "以数据和历史常识拆解市场周期、通胀、资产配置与个人理财误区。"
+    },
+    {
+      "id": "the-diff",
+      "category": "macro_wealth",
+      "name": "The Diff",
+      "type": "rss",
+      "url": "https://www.thediff.co/feed",
+      "site": "https://www.thediff.co",
+      "enabled": true,
+      "note": "Byrne Hobart 撰写，连接金融市场、商业战略与科技资本拐点。"
+    },
+    {
+      "id": "net-interest",
+      "category": "macro_wealth",
+      "name": "Net Interest",
+      "type": "rss",
+      "url": "https://www.netinterest.co/feed",
+      "site": "https://www.netinterest.co",
+      "enabled": true,
+      "note": "深挖银行、资本市场与金融体系运作机制，看懂钱如何流动。"
+    },
+    {
+      "id": "exponential-view",
+      "category": "macro_wealth",
+      "name": "Exponential View",
+      "type": "rss",
+      "url": "https://www.exponentialview.co/feed",
+      "site": "https://www.exponentialview.co",
+      "enabled": true,
+      "note": "追踪指数级技术变革对全球经济、就业与产业格局的结构性影响。"
+    },
+    {
+      "id": "apricitas",
+      "category": "macro_wealth",
+      "name": "Apricitas Economics",
+      "type": "rss",
+      "url": "https://www.apricitas.io/feed",
+      "site": "https://www.apricitas.io",
+      "enabled": true,
+      "note": "Joey Politano 撰写的硬核宏观经济与产业数据专栏。"
+    },
+    {
+      "id": "fed-press",
+      "category": "macro_wealth",
+      "name": "Federal Reserve Press",
+      "type": "rss",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "site": "https://www.federalreserve.gov",
+      "enabled": true,
+      "note": "美联储官方利率决议、金融监管与宏观政策一手公告。"
+    },
+    {
+      "id": "nyfed-liberty-street",
+      "category": "macro_wealth",
+      "name": "Liberty Street Economics (NY Fed)",
+      "type": "rss",
+      "url": "https://libertystreeteconomics.newyorkfed.org/feed/",
+      "site": "https://libertystreeteconomics.newyorkfed.org",
+      "enabled": true,
+      "note": "纽约联储经济学家官方专栏，一手拆解利率传导、通胀、流动性与信贷周期。"
+    },
+    {
+      "id": "bis-speeches",
+      "category": "macro_wealth",
+      "name": "BIS Central Bank Speeches",
+      "type": "rss",
+      "url": "https://www.bis.org/doclist/cbspeeches.rss",
+      "site": "https://www.bis.org/cbspeeches/index.htm",
+      "enabled": true,
+      "note": "国际清算银行汇总的全球央行行长演讲，直击利率周期与货币政策转向信号。"
+    },
+    {
+      "id": "wolf-street",
+      "category": "macro_wealth",
+      "name": "Wolf Street",
+      "type": "rss",
+      "url": "https://wolfstreet.com/feed/",
+      "site": "https://wolfstreet.com",
+      "enabled": true,
+      "note": "高频硬数据追踪美债收益率、美联储利率与缩表、通胀、楼市与债务周期。"
+    },
+    {
+      "id": "lyn-alden",
+      "category": "macro_wealth",
+      "name": "Lyn Alden",
+      "type": "rss",
+      "url": "https://www.lynalden.com/feed/",
+      "site": "https://www.lynalden.com",
+      "enabled": true,
+      "note": "顶级独立宏观分析长文，聚焦财政主导、主权债务、全球流动性与利率周期。"
+    },
+    {
+      "id": "ecb-blog",
+      "category": "macro_wealth",
+      "name": "ECB Blog",
+      "type": "rss",
+      "url": "https://www.ecb.europa.eu/rss/blog.html",
+      "site": "https://www.ecb.europa.eu/press/blog/html/index.en.html",
+      "enabled": true,
+      "note": "欧洲央行官方博客，追踪欧元区利率政策、通胀演化与跨区域宏观视角。"
+    },
+    {
+      "id": "doomberg",
+      "category": "macro_wealth",
+      "name": "Doomberg",
+      "type": "rss",
+      "url": "https://newsletter.doomberg.com/feed",
+      "site": "https://newsletter.doomberg.com",
+      "enabled": true,
+      "note": "犀利的能源、大宗商品、工业供应链与宏观周期分析。"
+    },
+    {
+      "id": "real-investment-advice",
+      "category": "macro_wealth",
+      "name": "Real Investment Advice",
+      "type": "rss",
+      "url": "https://realinvestmentadvice.com/feed/",
+      "site": "https://realinvestmentadvice.com",
+      "enabled": true,
+      "note": "持续追踪美债利率、估值周期、企业盈利与宏观流动性拐点。"
+    },
+    {
+      "id": "aeon",
+      "category": "humanities",
+      "name": "Aeon",
+      "type": "rss",
+      "url": "https://aeon.co/feed.rss",
+      "site": "https://aeon.co",
+      "enabled": true,
+      "note": "全球顶级哲学、历史、心理与社会思想长文杂志。"
+    },
+    {
+      "id": "psyche",
+      "category": "humanities",
+      "name": "Psyche",
+      "type": "rss",
+      "url": "https://psyche.co/feed",
+      "site": "https://psyche.co",
+      "enabled": true,
+      "note": "Aeon 姊妹刊，聚焦心理成长、人生意义与现代人的生活哲学。"
+    },
+    {
+      "id": "honest-broker",
+      "category": "humanities",
+      "name": "The Honest Broker (Ted Gioia)",
+      "type": "rss",
+      "url": "https://www.honest-broker.com/feed",
+      "site": "https://www.honest-broker.com",
+      "enabled": true,
+      "note": "文化评论家与历史学家视角，剖析 AI 与算法时代的艺术、注意力与人类价值。"
+    },
+    {
+      "id": "astral-codex-ten",
+      "category": "humanities",
+      "name": "Astral Codex Ten",
+      "type": "rss",
+      "url": "https://www.astralcodexten.com/feed",
+      "site": "https://www.astralcodexten.com",
+      "enabled": true,
+      "note": "极高密度的跨学科理性长文，涵盖社科、医学、AI 社会影响与书评。"
+    },
+    {
+      "id": "quanta-magazine",
+      "category": "humanities",
+      "name": "Quanta Magazine",
+      "type": "rss",
+      "url": "https://www.quantamagazine.org/feed/",
+      "site": "https://www.quantamagazine.org",
+      "enabled": true,
+      "note": "顶级基础科学（数学、物理、生命科学、计算机理论）深度报道。"
+    },
+    {
+      "id": "nautilus",
+      "category": "humanities",
+      "name": "Nautilus",
+      "type": "rss",
+      "url": "https://nautil.us/feed/",
+      "site": "https://nautil.us",
+      "enabled": true,
+      "note": "将科学与文化、历史、哲学交织在一起的高质感叙事长文。"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Signal Desk",
+  "short_name": "Signal Desk",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F6F6F8",
+  "theme_color": "#F6F6F8",
+  "lang": "zh-CN"
+}
