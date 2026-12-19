@@ -204,12 +204,25 @@ def resolve_max_tokens(base_url: str, model: str) -> int:
     return 8192
 
 
+def resolve_reasoning_effort(model: str) -> str:
+    raw_val = os.environ.get("LLM_REASONING_EFFORT", "").strip().lower()
+    if raw_val in {"none", "off", "default"}:
+        return ""
+    if raw_val:
+        return raw_val
+    if "gemini-4-carbon" in model.lower():
+        return "medium"
+    return ""
+
+
 def call_chat_completions(base_url: str, api_key: str, model: str, system_prompt: str, user_prompt: str) -> str:
     endpoint = base_url.rstrip("/") + "/chat/completions"
     max_tokens = resolve_max_tokens(base_url, model)
+    reasoning_effort = resolve_reasoning_effort(model)
 
     ctx = ssl.create_default_context()
     use_response_format = True
+    use_reasoning_effort = bool(reasoning_effort)
     transient_retries_left = 1
 
     while True:
@@ -224,19 +237,37 @@ def call_chat_completions(base_url: str, api_key: str, model: str, system_prompt
         }
         if use_response_format:
             body["response_format"] = {"type": "json_object"}
+        if use_reasoning_effort:
+            body["reasoning_effort"] = reasoning_effort
 
         try:
             payload = _post_chat_completions(endpoint, api_key, body, ctx)
+            usage = payload.get("usage")
+            if isinstance(usage, dict):
+                print(
+                    f"[INFO] Token usage: prompt={usage.get('prompt_tokens')}, "
+                    f"completion={usage.get('completion_tokens')}, "
+                    f"total={usage.get('total_tokens')}",
+                    file=sys.stderr,
+                )
             return payload["choices"][0]["message"]["content"]
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
-            if use_response_format and exc.code in (400, 422):
-                print(
-                    f"[WARN] HTTP {exc.code} with response_format=json_object; retrying without it.",
-                    file=sys.stderr,
-                )
-                use_response_format = False
-                continue
+            if exc.code in (400, 422):
+                if use_response_format:
+                    print(
+                        f"[WARN] HTTP {exc.code} with response_format=json_object; retrying without it.",
+                        file=sys.stderr,
+                    )
+                    use_response_format = False
+                    continue
+                if use_reasoning_effort:
+                    print(
+                        f"[WARN] HTTP {exc.code} with reasoning_effort={reasoning_effort}; retrying without it.",
+                        file=sys.stderr,
+                    )
+                    use_reasoning_effort = False
+                    continue
             if transient_retries_left > 0 and (exc.code == 429 or exc.code >= 500):
                 print(
                     f"[WARN] Transient HTTP {exc.code} from {endpoint}; retrying in 5s.",
@@ -361,6 +392,9 @@ def main() -> None:
                         os.environ.get("LLM_BASE_URL", ""),
                         os.environ.get("LLM_MODEL", ""),
                     ),
+                    "llm_reasoning_effort": resolve_reasoning_effort(
+                        os.environ.get("LLM_MODEL", "")
+                    ) or "(default)",
                     "llm_api_key_present": bool(os.environ.get("LLM_API_KEY")),
                 },
                 ensure_ascii=False,
