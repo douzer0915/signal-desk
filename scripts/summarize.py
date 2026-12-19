@@ -186,16 +186,27 @@ def _post_chat_completions(
             "User-Agent": "SignalDesk/1.0",
         },
     )
-    with urllib.request.urlopen(req, timeout=180, context=ctx) as resp:
+    with urllib.request.urlopen(req, timeout=300, context=ctx) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+def resolve_max_tokens(base_url: str, model: str) -> int:
+    raw_val = os.environ.get("LLM_MAX_TOKENS", "").strip()
+    if raw_val:
+        try:
+            parsed = int(raw_val)
+            if parsed > 0:
+                return parsed
+        except ValueError:
+            pass
+    if "gemini" in model.lower() or "generativelanguage.googleapis.com" in base_url.lower():
+        return 24576
+    return 8192
 
 
 def call_chat_completions(base_url: str, api_key: str, model: str, system_prompt: str, user_prompt: str) -> str:
     endpoint = base_url.rstrip("/") + "/chat/completions"
-    try:
-        max_tokens = int(os.environ.get("LLM_MAX_TOKENS", "8192"))
-    except ValueError:
-        max_tokens = 8192
+    max_tokens = resolve_max_tokens(base_url, model)
 
     ctx = ssl.create_default_context()
     use_response_format = True
@@ -346,7 +357,10 @@ def main() -> None:
                     "approx_input_tokens": approx_tokens,
                     "llm_base_url": os.environ.get("LLM_BASE_URL", "(not set)"),
                     "llm_model": os.environ.get("LLM_MODEL", "(not set)"),
-                    "llm_max_tokens": os.environ.get("LLM_MAX_TOKENS", "8192"),
+                    "llm_max_tokens": resolve_max_tokens(
+                        os.environ.get("LLM_BASE_URL", ""),
+                        os.environ.get("LLM_MODEL", ""),
+                    ),
                     "llm_api_key_present": bool(os.environ.get("LLM_API_KEY")),
                 },
                 ensure_ascii=False,

@@ -64,7 +64,7 @@ jobs:
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_MODEL: ${{ secrets.LLM_MODEL }}
-          LLM_MAX_TOKENS: ${{ vars.LLM_MAX_TOKENS || '8192' }}
+          LLM_MAX_TOKENS: ${{ vars.LLM_MAX_TOKENS }}
         run: |
           python3 scripts/summarize.py --date "$TODAY"
 
