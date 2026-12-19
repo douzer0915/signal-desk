@@ -199,7 +199,14 @@ def resolve_max_tokens(base_url: str, model: str) -> int:
                 return parsed
         except ValueError:
             pass
-    if "gemini" in model.lower() or "generativelanguage.googleapis.com" in base_url.lower():
+    m = model.lower()
+    if (
+        "gemini" in m
+        or "generativelanguage.googleapis.com" in base_url.lower()
+        or "deepseek-v4" in m
+        or "deepseek-flash" in m
+        or "deepseek-reasoner" in m
+    ):
         return 32768
     return 8192
 
