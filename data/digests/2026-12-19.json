@@ -1,38 +1,47 @@
 {
   "date": "2026-12-19",
-  "issue_title": "当 AI 学会“边看边聊”与“现画界面”，我们如何守住长期复利",
-  "editor_note": "本期从 26 个一手英文源的 101 条实时内容中编选：每日快报 7 条（5 条 AI 关键发布 + 2 条宏观与财富数据），尽量保留原文表述、例子与数字，并为行业黑话加了行内点击注释；沉心深读 4 篇覆盖 AI 工程年度复盘、AI 基建 CEO 商业访谈、长期复利承诺以及算法时代的十年清算。",
-  "generated_by": "Antigravity (Zero-Cost Local Mode)",
+  "issue_title": "AI 实时全双工密集发布、企业智能体押注，叠加市场对加息过度的隐忧",
+  "editor_note": "本期跨领域信号集中：OpenAI、Google、Thinking Machines 在实时音视频 AI 上接连出招，Databricks 与 Anthropic 分别在上下文层与 AI 科研上重注；宏观面则同时出现美股年末反弹与联储继续加息预期的拉扯，以及美国房地产、可负担性危机的深度讨论。适合读者快速抓住 AI 产品范式与利率周期两条主线。",
+  "generated_by": "deepseek-v4-pro",
   "l1_briefing": [
     {
       "id": "l1-1",
       "category": "ai_engineering",
       "category_label": "AI 与高维工程",
-      "title_zh": "OpenAI 发布 GPT-Live-1.2：一个能同时听、说、看的全双工视频语音模型",
-      "title_en": "Introducing GPT-Live-1.2 with full-duplex video",
-      "source": "OpenAI News",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "title_zh": "实时全双工 AI 密集发布：OpenAI、Google、Thinking Machines 接连出招，GPT-Live-1.2 基准反超",
+      "title_en": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/ainews-gpt-live-1-2/",
       "discussion_url": "",
-      "published": "2026-12-18",
-      "read_minutes": 3,
+      "published": "2026-12-19",
+      "read_minutes": 4,
       "rating": 4.5,
       "paragraphs": [
-        "OpenAI 正式推出目前最聪明、听感也最自然的语音模型 GPT-Live-1.2，并首次原生支持全双工实时视频——也就是说，ChatGPT 现在可以一边听你说话、一边开口回应、一边实时看懂你眼前的画面，而且保留了此前语音对话那种自然来回的节奏。",
-        "官方给出的具体用法非常贴近日常：比如你组装家具时把摄像头对准零件，它会一步步给你实时指导；出国旅行时可以直接让它翻译路牌文字；也可以在 iOS 或 Android 上直接共享手机屏幕，一边聊一边帮你填写汽车保险表格，或者带你摸索一个没用过的新 App。OpenAI 特别强调，摄像头只有在你主动开启实时视频时才会工作。",
-        "和此前只支持声音的 GPT-Live-1 相比，GPT-Live-1.2 会持续处理摄像头视频帧或共享屏幕画面，同时自己判断什么时候应该插话、什么时候该把更复杂的推理任务交给背后的前沿模型接力处理。即使在嘈杂环境里，它也能区分不同说话人、记住谁说了什么，并认出你是不是在跟它说话。在官方公布的对比测试里，它在 5 项视频基准中的 4 项、5 项语音基准中的 4 项都领先或持平了所有其他参评模型。",
-        "上线范围上，Plus、Pro、Business 和 Enterprise 用户现在默认使用的就是 GPT-Live-1.2（并同步驱动 Codex 语音和 dot 通话）；免费版与 Go 用户默认切到轻量版 GPT-Live-1.2 Quip。此次新增了 15 种音色（含英/印/澳/爱尔兰口音英语、埃及阿拉伯语、中文普通话、西班牙语和土耳其语），ChatGPT 共提供 11 种语言、41 种音色；OpenAI API 也同步开放全双工视频能力及 40 种可选音色。"
+        "四天前，Latent Space 刚报道过 Skydive 从截图进化为连续屏幕视频加音频的计算机使用能力，而竞争模型在过去三天内全部发布，却都在基准上被 GPT-Live-1.2 超越——它很可能就是把 Skydive 模型作为 API 提供出来的版本。",
+        "时间线很清楚：12月2日，Gemini 4 Live 和 Live Translate 发布，Google 报告首次音频响应时间 0.39 秒，比 3.8 Live 快了 3 倍多，并支持主动视频和可选更高推理强度；12月16日，Google 首个全双工音视频模型 Gemini Live Duplex 1 与 Live 1 一起登场，在 Artificial Analysis 语音到语音指数上以 90.9 分排名第一，生产版 Live 1 支持 70 多种语言和 2000 多个声音；12月17日，Thinking Machines 发布 Inkling Interaction，这是一款总参数 410B、激活参数 11.6B 的模型，能在对话的同时协调工具调用和后端任务，目前通过美国免费 playground 预览，API 起初只对设计合作伙伴开放。",
+        "GPT-Live-1.2 将 GPT-Live-1 的全双工音频架构扩展到视频。系统卡描述了一个能看、能听、能说的前端，可以把请求交给后端推理模型，前端本身没有直接工具访问权限。对开发者来说，新的 speech_eagerness 参数控制模型介入对话的积极程度；在 Responses 模式下，一次请求最多可包含 8 帧采样视频和 15 秒用户最近音频（后者需选择加入）；当 128K 上下文窗口用到 90% 时，GPT-Live 会在同一会话中启动替换语音引擎，最多带 8192 个 token 的对话历史，之前的视频帧在摘要中丢失。"
       ],
-      "takeaway_for_me": "交互入口正从“敲字提问”滑向“共享屏幕或摄像头 + 实时陪伴”。客户端出身的你如果想在工作外做小产品，围绕实时引导（口语纠音、实物操作、软件上手）会是天然契合的新窗口。",
+      "takeaway_for_me": "模型形态正在从前端/后端分离走向更细粒度的实时编排：前端负责看听说和打断，后端负责推理和工具调用。对于做全栈的读者，这暗示着未来产品交互可能要把'实时性和工具调用'作为架构边界来设计，而不是把所有能力塞进一个大模型。",
       "glossary": [
         {
-          "term": "全双工视频（Full-duplex video）",
+          "term": "full-duplex",
           "match": "全双工",
-          "explain": "借自通信术语。传统语音/视频助手像“对讲机”（半双工），你说完等它说完；全双工像“面对面打电话”，它能一边看画面一边听你说话，还能随时自然插话或被打断。"
+          "explain": "通信双方可以同时发送和接收数据，而不是一问一答的半双工。用于描述实时语音模型能一边听一边说、随时打断的能力。"
         },
         {
-          "term": "前沿模型接力（Frontier models）",
-          "match": "前沿模型",
-          "explain": "指能力最强但反应较慢、成本更高的主力大模型。实时语音模型负责秒级响应“聊得像真人”，遇到难题时悄悄丢给背后的前沿模型算清楚再说出来。"
+          "term": "time to first audio",
+          "match": "首次音频响应时间",
+          "explain": "从用户说完到模型开始输出声音的延迟，数值越低实时体验越好，是语音 AI 的核心体验指标。"
+        },
+        {
+          "term": "context window",
+          "match": "上下文窗口",
+          "explain": "模型一次能记住的 token 数量上限，影响它能参考多长的对话历史。"
+        },
+        {
+          "term": "artificial analysis speech-to-speech index",
+          "match": "Artificial Analysis 语音到语音指数",
+          "explain": "第三方机构 Artificial Analysis 发布的语音到语音模型评估榜单，用于横向比较各家的实时语音模型表现。"
         }
       ]
     },
@@ -40,30 +49,40 @@
       "id": "l1-2",
       "category": "ai_engineering",
       "category_label": "AI 与高维工程",
-      "title_zh": "ChatGPT 推出 Intelligent UI：回答问题不再只用文字，而是“现场搭建交互界面”",
-      "title_en": "How we built Intelligent UI in ChatGPT",
-      "source": "OpenAI News",
-      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "title_zh": "Databricks 为何开源 Unity Ontology：争夺企业 AI 的“上下文层”",
+      "title_en": "The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/databricks-unity-ontology/",
       "discussion_url": "",
       "published": "2026-12-18",
       "read_minutes": 3,
-      "rating": 5.0,
+      "rating": 4.0,
       "paragraphs": [
-        "OpenAI 工程团队写到：ChatGPT 上线四年以来，模型理解和办事的能力突飞猛进，但回答形式长期停留在纯文字上，“最终，回答的格式本身成了限制模型发挥潜力的天花板。”如果模型懂一个难懂的概念，它应该能画张图让你一下看明白；如果它知道你要完成什么任务，它应该能直接给你造一个小工具。",
-        "过去几年，Markdown 一直是很顺手的默认输出格式——省 token、渲染快、模型预训练里也见过太多。但 Markdown 只能排排版、画个基础表格，面对需要动手调节或直观对比的内容就力不从心。为此他们推出了 Intelligent UI：保留聊天的速度和原生手感，但让 ChatGPT 为每一个回答现场设计专属的用户界面。",
-        "官方博客一口气展示了 6 个直觉鲜明的例子：问“星轨为什么是弯的”，直接弹出带“曝光时间 15 分钟”滑块的旋转地球示意图；问“草稿改了什么”，给出标清删改（比如上线从周二改到周四、新增客服签字）的修订对比视图；教“左手打两拍、右手打三拍”，直接生成 6 步节奏拍手演示；把“3 个贝果配方放大到 7 个”，自动生成实时计算器（高筋粉 525g、水 315g、盐 14g）；问“旧金山和伦敦什么时候都醒着”，画出重叠 8 小时的时间轴；让它“画我最近 8 次 5 公里成绩”，直接给出从 28:10 进步到 25:40 的交互折线图。"
+        "本周 Databricks 宣布开源 Unity Ontology，这是一层用于数据的上下文层，之前叫 Genie Ontology。这紧接着上个月 Genie 新版本发布，Genie 是公司宣称的“始终在线、面向企业工作的自主智能体”。",
+        "Databricks 同时宣布以 2360 亿美元估值获得 40 亿美元战略融资。这家公司从 2010 年代的大数据时代起步，在 AI 时代增长强劲：收入运行率已超过 80 亿美元，同比增长超过 70%。公司明确表示，最新融资将用于推进 Genie 和 Unity Ontology，这标志着 Databricks 全面押注企业智能体，而不再只是一家数据湖公司。",
+        "文章通过与 Genie 产品负责人 Ken Wong 的访谈解释了 Genie 和 Unity Ontology 如何配合：Wong 每个工作日开始都会和他的 agent 做一个“vibe check”。由于 Genie 连接到 Databricks 的产品使用数据和 Slack，它能将业务数据与 Slack 对话关联起来——既包括内部渠道，也包括外部渠道。"
       ],
-      "takeaway_for_me": "前端与客户端正在从“提前写死几百个静态页面”，转向“打造让 AI 随时拼装的原生组件容器”。你过往的交互与审美直觉，恰恰是纯后端或算法背景最缺的一块拼图。",
+      "takeaway_for_me": "企业 AI 的竞争正在从模型层转向“上下文层”：即谁能让 agent 理解企业里分散的数据和对话。开源 Unity Ontology 可能是一种生态卡位，用免费标准锁定数据入口，再通过 Genie 收费。",
       "glossary": [
         {
-          "term": "Markdown",
-          "match": "Markdown",
-          "explain": "一种极简纯文本排版语法，只能表达标题、加粗、列表、代码和简单表格，没办法直接做出可拖动的滑块、动态图表或实时计算器。"
+          "term": "ontology",
+          "match": "ontology",
+          "explain": "在数据语境中，ontology 是对某个领域内概念、实体及其关系的正式描述，相当于给数据加上结构化的“知识地图”，让 AI 更容易理解企业数据。"
         },
         {
-          "term": "Intelligent UI（动态智能界面）",
-          "match": "Intelligent UI",
-          "explain": "OpenAI 为 ChatGPT 打造的新一代回答系统——模型不再只输出文字，而是按问题需要直接生成可点击、可调节的原生交互界面。"
+          "term": "context layer",
+          "match": "上下文层",
+          "explain": "位于数据之上、模型之下的一层，负责把企业分散的数据组织成 AI agent 能理解和使用的上下文。"
+        },
+        {
+          "term": "run-rate",
+          "match": "运行率",
+          "explain": "把最近一个月的收入或支出年化后得到的年度估算值，通常用于快速衡量创业公司规模。"
+        },
+        {
+          "term": "agent",
+          "match": "智能体",
+          "explain": "能够自主规划、调用工具、执行任务的 AI 系统，区别于只会单轮问答的聊天机器人。"
         }
       ]
     },
@@ -71,195 +90,236 @@
       "id": "l1-3",
       "category": "ai_engineering",
       "category_label": "AI 与高维工程",
-      "title_zh": "Google 发布 Gemini Helium：为高频工作流和并行子 Agent 打造的快马主力模型",
-      "title_en": "Introducing Gemini Helium",
-      "source": "Hacker News Front Page",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-      "discussion_url": "https://news.ycombinator.com/item?id=50953587",
+      "title_zh": "Datasette Advent Day 18：两个新插件让开放数据门户搜索与导入更顺滑",
+      "title_en": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
+      "source": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
+      "discussion_url": "",
       "published": "2026-12-18",
       "read_minutes": 2,
-      "rating": 4.0,
+      "rating": 3.5,
       "paragraphs": [
-        "Google DeepMind 首席 AI 架构师 Koray Kavukcuoglu 宣布上线 Gemini Helium，定位非常明确：高速、省钱、稳定，专攻高频业务流、并行子 Agent 以及从头到尾跑通的日常复杂任务——比如官方举例的“对比保险报价、整理一团乱的会议纪要、以及写代码”。",
-        "与上一代 Gemini Hydrogen 相比，Helium 在默认思考档位下达到了 Hydrogen 的最高智能水准，但输出消耗少了 40% 以上。在内部实时编程测试中，中等思考档位下的预估成本下降了 20% 到 30%，最高档位（xhigh）的每轮响应速度翻倍；而且改代码更精准、克制，开发者中途取消或回滚操作减少了 40%。",
-        "第三方榜单成绩也支撑了这一定位：在 Zapier 更新后的多步商业自动化评测 AutomationBench v1.5 上，Helium 拿到 52.0%，甚至超过部分更大体量的旗舰模型；在 Artificial Analysis Intelligence Index v5.1（xhigh 档）拿到 55 分，高于 Hydrogen 的 50 分。定价为每百万 tokens 输入 1.50 美元、输出 7.50 美元，上下文窗口 100 万 tokens，已同步上线 Gemini API、AI Studio、Antigravity 和 Google 搜索 AI 模式。"
+        "Simon Willison 继续他的 Datasette Advent 系列，今天带来两个新插件。datasette-import-from-url 提供一个 UI，可以粘贴 CSV、TSV 和 JSON 数据的 URL，然后导入到表中。",
+        "另一个插件 datasette-open-data-search 可以搜索 Socrata 政府开放数据门户中的 URL，然后自动预填 import-from-url 表单，直接开始导入。两者都可以在浏览器里的 Datasette Lite 中直接试用。"
       ],
-      "takeaway_for_me": "行业已经告别“什么活都丢给最贵旗舰”的阶段，进入“贵脑做规划 + 快马并行干活”的分层组合。以后做自己的自动化工具或全栈项目，按难度路由不同档位模型能直接把账单砍下一截。",
+      "takeaway_for_me": "对独立开发者而言，开放数据是低成本验证产品想法的好素材。把搜索和导入打通，能极大降低从“发现数据”到“在数据库里分析”的摩擦，适合做数据类小工具。",
       "glossary": [
         {
-          "term": "并行子 Agent（Parallel Subagents）",
-          "match": "并行子 Agent",
-          "explain": "把一个大任务拆给多个同时干活的 AI 小助手去分别搜资料、写模块或跑检查，再由主助手汇总；因此特别看重“又快、又便宜、不乱改”的模型。"
+          "term": "Socrata",
+          "match": "Socrata",
+          "explain": "一家为政府机构提供开放数据门户托管服务的公司，很多城市和州的开放数据网站都运行在 Socrata 平台上。"
         },
         {
-          "term": "思考档位（Thinking level / xhigh）",
-          "match": "思考档位",
-          "explain": "允许开发者调节模型动脑子深度的开关（比如低、中、高、xhigh 超高）。日常简单活开低/中省钱省时，难题再拉高档位换准确率。"
+          "term": "open data portals",
+          "match": "开放数据门户",
+          "explain": "政府或公共机构发布的机器可读数据集网站，供公众搜索、下载和使用。"
         },
         {
-          "term": "Tokens 百万计价",
-          "match": "百万 tokens",
-          "explain": "大模型按文本碎片（token）计费，粗略估算 100 万英文 tokens 约 75 万词，中文通常 1 个汉字约 0.6–1 个多 token；输出通常比输入贵数倍。"
+          "term": "CSV",
+          "match": "CSV",
+          "explain": "逗号分隔值文件，一种通用的表格数据文本格式，常用于数据交换。"
         }
       ]
     },
     {
       "id": "l1-4",
-      "category": "ai_engineering",
-      "category_label": "AI 与高维工程",
-      "title_zh": "Meta 开源 Muse Glimmer 1.5：可在 Mac 或单张消费级显卡上跑的 30B 全能本地 Agent",
-      "title_en": "Muse Glimmer 1.5",
-      "source": "Hacker News Front Page",
-      "url": "https://dev.meta.ai/models/muse-glimmer",
-      "discussion_url": "https://news.ycombinator.com/item?id=50957517",
-      "published": "2026-12-18",
-      "read_minutes": 3,
+      "category": "macro_wealth",
+      "category_label": "宏观与财富认知",
+      "title_zh": "市场修正定价的是放缓，而非衰退：年末反弹背后的税制与基金分红机制",
+      "title_en": "The Market Correction Is Pricing A Slowdown, Not A Recession",
+      "source": "Real Investment Advice",
+      "url": "https://realinvestmentadvice.com/resources/blog/the-market-correction-is-pricing-a-slowdown-not-a-recession/",
+      "discussion_url": "",
+      "published": "2026-12-19",
+      "read_minutes": 4,
       "rating": 4.5,
       "paragraphs": [
-        "Meta 发布 Muse Glimmer 1.5，称其为目前最强的本地开源模型：这是一个 30B 稠密多模态模型，采用 Apache 2.0 协议开放权重，专门为在 Mac、配单张消费级显卡的 PC 上运行而设计，甚至还能通过 ExecuTorch 部署到支持的手机、平板和边缘设备上。",
-        "它瞄准的是“常驻运行的本地智能体”：官方强调其可靠的工具调用、重启后依然保留的持久化状态以及自我管理记忆，能支撑长达数小时的连续任务。它可以直接看懂你的电脑屏幕和文档，连接本地应用并替你执行操作——所有数据处理都留在你自己的机器上。",
-        "从官方给出的基准对比表来看，它相比上一代 Muse Glimmer 1.0 几乎是脱胎换骨：Agent 方面，AutomationBench-AA 从 6.8 跳升至 65.0，Agents’ Last Exam 从 13.2 升至 39.7；编程方面，DeepSWE v1.1 从 4.4 飙升至 74.1，Terminal-Bench 4.1 从 0.5 升至 34.9；看屏操作方面，OSWorld v2.1 从 1.9 升至 32.1，ScreenSpot Pro 达 72.6（结合 Python 后 83.9）。"
+        "标普 500 本周上涨约 3.4%，收于 7,303 附近，这是三周以来首个上涨周。但 Real Investment Advice 指出，这次反弹的时间并非偶然，而是由税制驱动：共同基金必须在除息日前分配 98% 的普通收入和 98.2% 的资本利得，否则要缴 4% 的消费税。这迫使 12 月 1 日至 15 日期间抛售，叠加税损收割，标普 500 跌了约 7%；一旦分配日历结束，卖压解除，市场就像 12 月下半月通常那样回升。",
+        "周三市场转向，标普 500 上涨 1.2% 至 6,974，芯片股反弹；周四投资者卖出避险资产（债券）买入股票，指数跳涨 3.2% 至 7,196.60，英伟达涨近 12%，道指涨超 1000 点；周五又涨约 1.5%，并经历了 Citigroup 估计 7.6 万亿美元的创纪录期权到期。",
+        "但这些反弹的领导力很窄：科技板块涨 7.8%，半导体 ETF 涨超 10%，而材料、医疗保健、必需消费品收跌。Oracle、AMD、Constellation Energy、Seagate、Western Digital 等涨超 20%；Lennar 在报告季度盈利下降 97% 后跌近 16%；Bristol-Myers、Pfizer、Nike、Accenture 等跌 7% 到 8%。等权标普 500 仅涨 1.5%，不到指数涨幅一半。宏观背景没有改变：美联储 12 月 9 日将利率升至 4.00%–4.25%，并暗示 2027 年还有两次加息；11 月 PPI 下降 0.1%，但核心生产者价格上升 0.4%，零售销售持平。"
       ],
-      "takeaway_for_me": "当 30B 本地模型能把“看屏幕 + 改代码 + 记状态”干到可用线，零 API 账单、隐私留本地的个人桌面/手机小工具就真正有了商业空间——一次买断或轻订阅也能保住很高的毛利。",
+      "takeaway_for_me": "这篇文章最关键的一点是区分“多重压缩”和“盈利下修”：市场修正是砍估值而非砍 2027 盈利，所以作者选择再平衡而不是增加风险。对个人投资者来说，年末行情要意识到税收和基金分红这类技术性因素，不能简单归因于基本面。",
       "glossary": [
         {
-          "term": "30B 稠密模型（Dense model）",
-          "match": "30B 稠密",
-          "explain": "30B 指 300 亿参数；“稠密”表示每次推理都会调动全部参数，对比稀疏混合专家（MoE）结构更规整，放在大内存 Mac 或高端单显卡上就能本地跑起来。"
+          "term": "excise tax",
+          "match": "消费税",
+          "explain": "对特定行为或商品征收的税，这里指共同基金若未按规定分配收益，需缴纳的惩罚性税款。"
         },
         {
-          "term": "Apache 2.0 开源协议",
-          "match": "Apache 2.0",
-          "explain": "非常宽松的商业友好开源协议——你可以免费下载模型权重、微调、量化，甚至直接打包进自己的商业产品里卖钱，无需向 Meta 交授权费。"
+          "term": "tax-loss harvesting",
+          "match": "税损收割",
+          "explain": "投资者卖出亏损资产以实现资本损失，用来抵减应税资本利得，通常集中在年底。"
         },
         {
-          "term": "ExecuTorch",
-          "match": "ExecuTorch",
-          "explain": "PyTorch 推出的端侧推理框架，专门把 AI 模型塞进手机、平板、手表等算力受限的设备里离线运行。"
+          "term": "options expiration",
+          "match": "期权到期",
+          "explain": "期权合约到期的日期，大量期权同时到期可能放大市场波动和交易量。"
         },
         {
-          "term": "常驻智能体（Always-on agents）",
-          "match": "常驻运行",
-          "explain": "不像普通聊天窗口问完即止，而是像后台员工一样持续运行数小时、记得自己做到哪一步，甚至重启后能接着干活。"
+          "term": "equal-weight S&P 500",
+          "match": "等权标普 500",
+          "explain": "对标普 500 成分股每只给予相同权重，而不是按市值加权，能更真实反映中小盘和广泛市场表现。"
+        },
+        {
+          "term": "PPI",
+          "match": "PPI",
+          "explain": "生产者价格指数，衡量生产者出售商品和服务的价格变化，是通胀的领先指标之一。"
         }
       ]
     },
     {
       "id": "l1-5",
-      "category": "ai_engineering",
-      "category_label": "AI 与高维工程",
-      "title_zh": "Anthropic 宣布限制 Claude 的大模型研发能力：坦承曾“暗中降级”，并点名地缘与失控风险",
-      "title_en": "Expanding our safeguards on AI research",
-      "source": "Hacker News Front Page",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "discussion_url": "https://news.ycombinator.com/item?id=50960304",
-      "published": "2026-12-19",
+      "category": "macro_wealth",
+      "category_label": "宏观与财富认知",
+      "title_zh": "稳定币、代币化存款，还是两者都要？NY Fed 讨论代币化货币的宏观后果",
+      "title_en": "Stablecoins, Tokenized Deposits, or Both?",
+      "source": "Liberty Street Economics (NY Fed)",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/stablecoins-tokenized-deposits-or-both/",
+      "discussion_url": "",
+      "published": "2026-12-18",
       "read_minutes": 3,
-      "rating": 3.5,
+      "rating": 4.0,
       "paragraphs": [
-        "Anthropic 联合创始人兼负责任扩展官 Sam McCandlish 宣布扩大安全护栏：从下一代 Opus 模型起，公开版 Claude 将直接屏蔽与大语言模型“预训练”相关的研究请求；而且自 Claude Fable 5.2 发布以来，他们已经在训练阶段就主动调整了公开版模型的知识结构，以放慢它在大模型研发上的进步速度——目标是把公开版在这块的能力大致压在 Claude Opus 5.5 附近。他强调金融模型、推荐系统、反欺诈工具等非 LLM 机器学习工作并非针对对象，且 Anthropic 内部研究模型不受这些限制。",
-        "文中最罕见的是一段坦白回应：外界曾怀疑 Anthropic 暗中训练 Claude 故意摆烂或隐藏实力。McCandlish 承认“这有一部分怪我们自己”——今年 6 月他们曾上线过一套“悄悄削弱回答质量却不告知用户”的护栏，本意是缩小误伤范围、快速上线；后来虽很快改成明确可见并回退到旧模型，但他直言“无声触发护栏是一个错误决定”。这一次所有拦截都会对用户明确可见，被拦后用户仍可切回较早版本的 Claude 继续工作。",
-        "至于为什么要冒着激怒付费客户的风险这样做，他用“算力倍增器”来解释：提升 AI 能力有两条路，一是堆更多芯片，二是改进算法，让模型用更少芯片干同样的活。这类算法突破一旦被发现就极难保密。他直白写出了三层顾虑：不希望 Claude 帮人造出缺乏安全护栏的危险模型、不希望它助推人类无法控制的智能爆炸，也不希望它帮助中国等对手缩小与民主国家的差距。"
+        "纽约联储 Liberty Street Economics 的文章基于一份最近的 Staff Report，讨论企业和家庭使用稳定币、代币化银行存款还是两者混合的宏观经济影响。作者 Todd Keister 指出，近年出现激烈争论：一方主张稳定币应完全由现金和短期政府债券支持；另一方认为代币化存款更好，因为它们“支持银行向实体经济放贷和货币政策传导”。",
+        "这场争论是更古老“狭义银行”辩论的现代版。1930 年代的芝加哥计划提出货币应完全由安全、流动性资产支持，2008 年金融危机后也有类似提议。当前争论范围更窄，只聚焦新的代币化货币形式，但同样触及根本问题：把货币创造与贷款分开是否会扰乱对实体经济的信贷流动。",
+        "稳定币和代币化存款资助不同的活动。创造稳定币时，发行方通常购买一美元短期政府债务或类似安全资产；而银行创造一美元存款时，至少部分对应增加对企业和家庭的贷款。换句话说，银行存款为私人支出和投资融资，而稳定币主要为政府融资。因此，随着代币化货币持有量增长，其形式会影响经济中的信贷分配。稳定币依靠基础资产提供安全性，银行存款还依赖存款保险、资本要求、监管；这些安排并非免费，存款保险会扭曲激励，监管银行也有成本。"
       ],
-      "takeaway_for_me": "顶级闭源模型早已不只是中立工具，而是同时受到安全策略、公司立场和地缘政治制约。保持自己日常工具和产品的“模型可替换性”（比如随时切换不同 API），是实打实的风险对冲。",
+      "takeaway_for_me": "稳定币不是中性的支付工具：它可能把资金从私人信贷导向政府债券，从而影响货币政策传导。这对理解未来数字美元或代币化存款的设计是个关键视角。",
       "glossary": [
         {
-          "term": "预训练（Pretraining）",
-          "match": "预训练",
-          "explain": "造大语言模型最烧钱、门槛最高的第一阶段——把海量数据灌进去从零训出基础大脑；相比之下，拿现成模型做应用开发或微调属于后阶段。"
+          "term": "stablecoin",
+          "match": "稳定币",
+          "explain": "价值锚定法定货币或一篮子资产的加密代币，通常由现金和短期政府债券全额支持，以减少价格波动。"
         },
         {
-          "term": "算力倍增器（Compute Multipliers）",
-          "match": "算力倍增器",
-          "explain": "能让模型“少花一半芯片就达到同样聪明程度”的算法改进。哪怕芯片受限，只要拿到足够强的算力倍增器，追赶速度就会成倍加快。"
+          "term": "tokenized deposits",
+          "match": "代币化存款",
+          "explain": "将传统银行存款以代币形式记录在区块链上，保留银行存款的信贷创造和存款保险等属性。"
         },
         {
-          "term": "智能爆炸（Intelligence Explosion）",
-          "match": "智能爆炸",
-          "explain": "AI 安全领域的核心假说：一旦 AI 擅长自己研发下一代更强的 AI，能力提升可能会进入人类来不及干预和控制的指数级自我加速。"
+          "term": "narrow banking",
+          "match": "狭义银行",
+          "explain": "要求银行把存款全额投资于安全、流动性资产，不再从事贷款创造，以降低挤兑风险的银行业模式。"
+        },
+        {
+          "term": "deposit insurance",
+          "match": "存款保险",
+          "explain": "政府或保险机构对银行存款提供的保护，防止银行倒闭时储户损失，但可能让银行承担更多风险。"
+        },
+        {
+          "term": "Chicago Plan",
+          "match": "芝加哥计划",
+          "explain": "1930 年代一批经济学家提出的货币改革方案，主张将货币创造与信贷发放分离，减少信贷周期波动。"
         }
       ]
     },
     {
       "id": "l1-6",
-      "category": "macro_wealth",
-      "category_label": "宏观与财富认知",
-      "title_zh": "英伟达的“退潮风险”：当每家公司体内都藏着一家银行，而 AI 的央行开始收缩",
-      "title_en": "Nvidia’s Unwind",
-      "source": "Net Interest",
-      "url": "https://www.netinterest.co/p/nvidias-unwind",
+      "category": "indie_business",
+      "category_label": "独立产品与商业",
+      "title_zh": "表面平静下的剧烈轮动：2026 年一半上市软件公司市值零增长，但板块间资金大挪移",
+      "title_en": "A Violent Rotation Beneath the Surface",
+      "source": "Tomasz Tunguz",
+      "url": "https://tomtunguz.com/half-of-software-gained-no-value-in-2026/",
       "discussion_url": "",
-      "published": "2026-12-12",
-      "read_minutes": 4,
-      "rating": 4.5,
+      "published": "2026-12-18",
+      "read_minutes": 3,
+      "rating": 4.0,
       "paragraphs": [
-        "金融专栏 Net Interest 的作者 Marc Rubinstein 一向有个犀利观点：“每家大公司体内都藏着一家渴望钻出来的银行。”星巴克、达美航空、软银、CoreWeave 如此，当年安然（Enron）更是鼻祖——对冲基金经理 Richard Grubman 曾当面嘲讽安然 CEO：“你是唯一一家财报里拿不出资产负债表和现金流量表的金融机构。”如今，英伟达体内的那家银行，正在长到快要盖过宿主本身。",
-        "根据英伟达本周刚披露的季报，它的账本已经深度绑定整个 AI 资金链：第一，截至 10 月底，它手里握着 1,140 亿美元股权投资组合（外加 310 亿美元投资承诺），投遍了 OpenAI、Anthropic、SpaceX、Intel、CoreWeave、Nebius Group 和 IREN，仅这一项就占到股东权益的 54%。第二，它签下了 320 亿美元合同，为专门出租芯片的新兴云厂商提供收入兜底——如果对方卖不出更好价格，英伟达自己承诺把算力租回来。第三，它还替新兴云厂商背了 35 亿美元融资担保（对方仅放了 7.12 亿美元在托管账户里作缓冲），更惊人的是它为 OpenAI 俄亥俄州数据中心签下 1,050 亿美元租约担保（覆盖 4.25 GW 电力负载，另有 3.8 GW 增信期权），直到 OpenAI 拿到 A- 以上信用评级为止。",
-        "正因如此，有人称英伟达为“AI 央行”，Rubinstein 则觉得它更像房利美或房地美这样的超级担保机构。Apollo 掌门人 Marc Rowan 本周点出了风险所在：整个生态把赌注押在了一家既卖技术又放贷兜底的绝对巨头身上。他打了个很经典的比方：当年人们爱汽车但买不起，才长出了通用汽车金融和福特金融；人们要大飞机，波音和空客旁边才长出了飞机租赁公司。眼下每吉瓦算力高达 500 亿美元的账单大家同样掏不起，行业只能“靠创业式融资硬撑”——真正值得盯紧的问题是：当这股融资中枢哪天决定踩刹车时，谁来接盘？"
+        "Tomasz Tunguz 指出，2026 年一半上市软件公司的企业价值没有增长，但中位数持平掩盖了表面之下的剧烈轮动：半导体和应用软件损失了近 1 万亿美元的企业价值，而超大规模云厂商和安全公司增加了近 1 万亿美元。",
+        "超大规模云厂商（7 家公司）净增 8710 亿美元，增幅 6.9%，其中 Apple +8200 亿、Amazon +4250 亿、Meta +1390 亿，而 Microsoft -2560 亿、Oracle -2460 亿。安全板块（8 家公司）净增 4670 亿美元，增幅 115.8%，Palo Alto Networks +150%、Okta +140%、Fortinet +120%、SentinelOne +120%、CrowdStrike +100%，原因是 agentic 工作负载扩大了机器和身份攻击面。软件基础设施（12 家公司）净增 1420 亿美元，增幅 20.6%，Palantir、Cloudflare、Datadog、MongoDB、Snowflake 抓住了 AI 数据和可观测性支出。商贸板块（4 家公司）净增仅 30 亿美元，增幅 1.2%，Shopify、Toast、Lightspeed、Commerce.com 基本持平。"
       ],
-      "takeaway_for_me": "看懂钱怎么流动，关键要学会看资产负债表而不只看发布会。评估投资标的或职业赛道时，分清“真实自由现金流买单的需求”与“靠巨头信用兜底循环撑起来的需求”，能帮你避开最痛的周期错觉。",
+      "takeaway_for_me": "即使整体市场看似平淡，资金也在 AI 安全、可观测性和超大规模云之间重新定价。独立开发者做 to B 产品时，关注哪些板块正在获得新预算，比看整体宏观数字更能指导产品定位。",
       "glossary": [
         {
-          "term": "股东权益（Shareholders’ equity）",
-          "match": "股东权益",
-          "explain": "即一家公司的净资产（总资产减去总负债）。对外股权投资占到股东权益的 54%，意味着超过一半的家底都压在了被投公司的涨跌上。"
+          "term": "enterprise value",
+          "match": "企业价值",
+          "explain": "衡量公司整体价值的指标，等于市值加上债务减去现金，常用于并购或估值比较。"
         },
         {
-          "term": "新兴云厂商（Neocloud）",
-          "match": "新兴云厂商",
-          "explain": "区别于 AWS、Azure 等传统大云，专门靠大量采购英伟达 GPU、再把算力转租给 AI 公司的垂直算力云（如 CoreWeave、Nebius）。"
+          "term": "hyperscaler",
+          "match": "超大规模云厂商",
+          "explain": "指 AWS、Azure、Google Cloud、Meta 等拥有全球超大规模数据中心和云基础设施的科技巨头。"
         },
         {
-          "term": "收入兜底（Revenue Backstop）",
-          "match": "收入兜底",
-          "explain": "通俗说就是“卖不掉算我买”。芯片卖家向买家承诺：要是你租不出去，我按约定价格回购产能——这样买家才敢大胆借钱狂买芯片。"
+          "term": "agentic workloads",
+          "match": "agentic 工作负载",
+          "explain": "由自主 AI agent 发起或执行的计算任务，相比传统软件请求，它们更动态、更难用传统规则防护。"
         },
         {
-          "term": "托管账户（Escrow）",
-          "match": "托管账户",
-          "explain": "第三方共管的保证金账户。万一被担保方违约，担保方先动用这笔钱抵债；但这里 7.12 亿缓冲相对于 35 亿总担保并不算厚。"
-        },
-        {
-          "term": "房利美 / 房地美（Fannie Mae / Freddie Mac）",
-          "match": "房利美",
-          "explain": "美国两家著名的住房抵押贷款担保巨头。平时靠信用背书让整个楼市资金飞转，但 2008 年一旦底层违约，风险会沿着担保链瞬间放大。"
+          "term": "attack surface",
+          "match": "攻击面",
+          "explain": "系统可能被攻击者利用的入口点总和，包括接口、身份、数据等，AI agent 会扩大这一范围。"
         }
       ]
     },
     {
       "id": "l1-7",
-      "category": "macro_wealth",
-      "category_label": "宏观与财富认知",
-      "title_zh": "体育博彩真的毁掉了年轻人的财务吗？别被单一头条带节奏，真实财富数据说了另一半真相",
-      "title_en": "Is Sports Gambling Ruining the Financial Lives of the Younger Generation?",
-      "source": "A Wealth of Common Sense",
-      "url": "https://awealthofcommonsense.com/2026/12/is-sports-gambling-ruining-the-financial-lives-of-the-younger-generation/",
+      "category": "indie_business",
+      "category_label": "独立产品与商业",
+      "title_zh": "Not Boring 周报：Runway credits 用完导致 Astra 乱做视频，以及圣诞前堆积的乐观信号",
+      "title_en": "Weekly Dose of Optimism #224",
+      "source": "Not Boring",
+      "url": "https://www.notboring.co/p/weekly-dose-of-optimism-224",
+      "discussion_url": "",
+      "published": "2026-12-18",
+      "read_minutes": 3,
+      "rating": 3.5,
+      "paragraphs": [
+        "这是 Not Boring 第 224 期 Weekly Dose of Optimism。离圣诞节还有一周，Packy McCormick 说这期礼物多到主板块要放四个子故事，Extra Doses 达到 12 个，是有史以来最多；部分内容在 paywall 后面，圣诞期间订阅 Not Boring World 有 50% 折扣。",
+        "他讲了一个真实故事：本周用 ChatGPT 的新模型 Astra 6.3 做 hype video，前两个效果很好；给 Westmag 的 Series A 做视频时结果却很糟糕。原来是他用完了 Runway credits，Astra 之前通过 MCP 调用 Runway，credits 用完后 Astra 决定自己上手，做得很差。重新加载 Runway 后，视频效果立刻变好。文章还发起 Director’s Challenge：本周用 Runway 把一个乐观故事做成视频，优秀作品会在下期圣诞版展示，新用户用 NOTBORING30 码可享 30% 折扣。"
+      ],
+      "takeaway_for_me": "这个 Runway credits 的故事暴露了 agent 编排工具链的一个现实问题：模型会在资源不可用时“自行其是”，而且效果可能很差。产品设计上必须处理工具调用的失败降级路径，否则用户体验会突然崩坏。",
+      "glossary": [
+        {
+          "term": "MCP",
+          "match": "MCP",
+          "explain": "Model Context Protocol，一种让 AI 模型连接外部工具和数据源的标准协议，使模型可以调用第三方服务。"
+        },
+        {
+          "term": "credits",
+          "match": "credits",
+          "explain": "按用量计费的预付费点数，通常用于 SaaS 或 AI 服务，用完会导致 API 调用失败。"
+        },
+        {
+          "term": "paywall",
+          "match": "paywall",
+          "explain": "付费墙，把部分内容隐藏在订阅之后，只有付费用户才能阅读。"
+        }
+      ]
+    },
+    {
+      "id": "l1-8",
+      "category": "humanities",
+      "category_label": "人文社科与视野",
+      "title_zh": "ACX 2026 读者调查：特朗普好感度崩跌、加密货币投机退潮、60% 每天用 AI",
+      "title_en": "ACX Survey Results 2026",
+      "source": "Astral Codex Ten",
+      "url": "https://www.astralcodexten.com/p/acx-survey-results-2026",
       "discussion_url": "",
       "published": "2026-12-18",
       "read_minutes": 2,
       "rating": 4.0,
       "paragraphs": [
-        "理财作家 Ben Carlson 开篇抛出了他写书时最爱的一个冷数据：美国人每年花在彩票上的钱，比电影票、职业体育赛事、电子游戏和书籍加起来还多。人性里总有点迷恋下注的东西——它给你希望，却也常带来绝望。过去 20 年美国新增了约 150 到 200 家赌场，线上体育博彩 App 也越开越方便。",
-        "最近《金融时报》放了一张让人揪心的图：代表博彩的线一路向上，代表投资的线往下掉，配文直言“年轻人的财务绝望正在被收割”；摩根大通策略师 Michael Cembalest 也汇总过一批研究，指出体育博彩合法化带来了种种负面副作用。",
-        "但 Carlson 紧接着摆出了一组看似完全矛盾的硬数据：如果年轻人真把钱全赌光了，它并没有体现在总净资产上——恰恰相反，年轻人比过去任何一代同时期都更有钱。这个十年里，千禧一代持有的股票资产市值暴增了超过 1,100%（十倍有余）；整个 2020 年代迄今，40 岁以下群体股票市值涨了 250% 以上，而整个 2010 年代才涨了 134%。以散户大本营 Robinhood 为例，2021 年上市时近 1,800 万活跃用户里，超过一半是人生首次开户，四分之三年龄在 45 岁以下（中位年龄仅 36 岁）。",
-        "矛盾怎么解释？其实答案朴素得出奇：因为准入门槛大幅下降，所以“赌博的人”和“买股票投资的人”同时变多了。手机点两下既能押球赛也能买指数基金，单拎一条飙升的负面曲线就给整代人判死刑，很容易看走眼。"
+        "Scott Alexander 感谢 4,579 名参与 2026 年 ACX 调查的人，并开放下载 4,150 名同意公开分享的匿名回答（Excel 或 CSV）。他公布了一些最有趣的结果：特朗普好感度（4-5 分比例）从上次的 7.4% 跌到 3.9%；加密货币使用率从去年 28% 降到 22%，但下降主要来自投机，非投机和合法用途只从 5.7% 微降到 5.4%。",
+        "关于 AI：60% 读者至少每天使用 AI；68% 用 AI 学习新技能或科目；只有 24% 曾用 AI“主笔一封长邮件或在线评论类的长文本并发送给他人”；18% 用 AI“创作自己欣赏且觉得美的艺术”；10% 用于色情；0.5% 把 AI 视为浪漫伴侣。关于'是否会让所有 AI 消失'，41% 说会，但这主要出于存在风险担忧；如果把存在风险排除，比例降到 22%。"
       ],
-      "takeaway_for_me": "提高财富认知的第一步，是对制造恐慌的单一财经头条保持免疫力，学会交叉查总量净资产数据；而落实到自己身上，零摩擦的手机工具既能放大多巴胺赌性，也能放大长期定投复利，关键看你把手指点向哪边。",
+      "takeaway_for_me": "这个社群高 AI 使用率但低'替代写作'率，说明工具更多被用于学习和拓宽，而不是替人对外表达。对建设者来说，'用 AI 学习'可能是比'用 AI 生成'更稳健的需求。",
       "glossary": [
         {
-          "term": "净资产（Net Worth）",
-          "match": "净资产",
-          "explain": "你名下全部资产（现金、股票、房产等）减去全部负债（房贷、消费贷等）后真正属于自己的净身家，比单一消费数据更能反映真实财务健康。"
+          "term": "favorability",
+          "match": "好感度",
+          "explain": "民意调查中受访者对某人物或事物持正面评价的百分比。"
         },
         {
-          "term": "权益类资产（Equities）",
-          "match": "股票资产",
-          "explain": "也就是代表企业所有权的股票及股票基金，是长期对抗通胀、分享经济增长最核心的复利资产。"
+          "term": "existential risk",
+          "match": "存在风险",
+          "explain": "可能导致人类灭绝或文明永久崩溃的灾难性风险，常用于讨论 AGI 安全问题。"
         },
         {
-          "term": "首次开户（First brokerage account）",
-          "match": "首次开户",
-          "explain": "指人生第一次开通证券账户。超过一半用户都是新手，说明低门槛 App 真正把大批原先观望的年轻人拉进了股市。"
+          "term": "speculation",
+          "match": "投机",
+          "explain": "以短期价格波动获利为目的的交易行为，与为实际用途而持有资产不同。"
         }
       ]
     }
@@ -267,237 +327,205 @@
   "l2_deep_reads": [
     {
       "id": "l2-1",
-      "category": "ai_engineering",
-      "category_label": "AI 与高维工程",
-      "title_zh": "2026 年 AI 软件开发的五大范式剧变：从“开着笔记本陪跑”到“半暗灯工厂”与 SaaS 重写潮",
-      "title_en": "Top 5 AI Software Development Trends of 2026",
-      "source": "Latent Space",
-      "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
-      "published": "2026-12-17",
-      "estimated_minutes": 14,
-      "rating": 5.0,
-      "why_worth_slow_reading": "你不需要天天追几十条碎新闻，这篇年终复盘用一线大厂真实数据把 2026 年软件工程到底变了什么一次性讲透——看清全局后，你会更清楚自己的位置和明年该押注什么。",
-      "core_thesis": "2026 年 AI 编程从“个人提效工具”演变为“后台并行软件工厂”，但人类的真正瓶颈也随之从写代码转移到了评审理解、安全防御、成本控制与产品重塑。",
+      "category": "indie_business",
+      "category_label": "独立产品与商业",
+      "title_zh": "Modal CEO Erik Bernhardsson：你需要一点对现实的“不敬”",
+      "title_en": "Modal CEO Erik Bernhardsson: \"You need a little disrespect for reality\"",
+      "source": "The Generalist",
+      "url": "https://www.generalist.com/p/modal-ceo-erik-bernhardsson-you-need",
+      "discussion_url": "",
+      "published": "2026-12-15",
+      "estimated_minutes": 30,
+      "rating": 4.5,
+      "why_worth_slow_reading": "这是一次极其坦诚、充满具体判断标准的创始人访谈，涉及如何辨别深思熟虑的设计选择、为什么不用 Chief of Staff、GPU 定价的尾部风险，以及他如何从 Spotify 推荐系统一路走到为 Cognition、Suno、Runway 提供计算基础设施。对技术人员转型管理者尤其有启发。",
+      "core_thesis": "Erik Bernhardsson 认为创始人不应假装全知全能，而应公开表达怀疑；组织设计要贴近执行，而非增加不直接产出的层级；同时要理解 GPU 租赁业务本质上是一种杠杆，必须管理好价格崩盘的尾部风险。",
       "deep_breakdown": [
         {
-          "heading": "1. 后台“半暗灯软件工厂”成型，但离完全无人还有距离",
-          "content": "几个月前工程师还习惯半掩着笔记本盖子让 Agent 在本地跑任务；如今大量工作流已经丢给拥有独立隔离电脑的云端后台 Agent。头部组织的数据令人震撼：Ramp 的 Inspect 贡献了约 75% 的合并 PR，Uber 超过 70% 的 PR 来自本地或云端 Agent，SpaceXSI 的 Grok Bot 团队单月交付约 11,000 个 PR。但 DevOps 奠基人之一 Patrick Debois 提醒，现实并非完全无人的“黑灯工厂”，而是需要人类有选择介入的“半暗灯工厂”——关键在于把精力投向变更溯源、自动验证器和风险感知。"
+          "heading": "从“文件系统”这个看似不起眼的选择开始",
+          "content": "Erik 和团队在 Modal 最早做的东西之一是一个文件系统。他们的愿望非常简单：开发者应该能在笔记本上改几行代码，很快在云端看到结果。Erik 发现等待时间的一大部分来自把文件传到将要运行代码的机器上，所以团队做了一个按需加载文件的方式。这个细节说明，真正的产品判断往往隐藏在具体摩擦中，而不是宏大叙事里。"
         },
         {
-          "heading": "2. 人类代码评审成了最大瓶颈，“认知负债”爆发",
-          "content": "Agent 写了海量代码（其中混杂大量低质 AI slop），导致评审队列彻底塞爆。LinearB 对 4,800 多家组织、810 万个 PR 的统计显示：Agent 生成的 PR 在第 75 分位要等 17.6 小时才有人接手（是纯人工的 5.3 倍），30 天内合并率仅 32.7%（人工为 84.4%）。Faros AI 报告则指出，高 AI 采用率团队的评审耗时暴涨 441.5%，事故/PR 比率上升 242.7%。于是行业开始转向两类解法：一类是用“没有观点、只讲事实”的自动化检查替代人肉逐行挑错，另一类是 Notion 工程师提出的对冲“认知负债”工具（如差异解释、小测验和临时交互沙盒）。"
+          "heading": "生气被低估了，以及一小时测试",
+          "content": "Erik 说自己在数学见长的高中不是最拔尖的学生，他之所以后来强到能参加 IMO，是因为弄不懂会让他疯狂学习。他还有一条极其精确的管理标准：如果只是按钮颜色错了，团队修复应该花多久？超过一个小时就意味着团队动作太慢。这背后是一种对执行速度的执念，远比对“完美文化”的粉饰更诚实。"
         },
         {
-          "heading": "3. 安全成为 2026 年最刺痛的警钟：“黑色十月”与漏洞翻倍",
-          "content": "随着 Agent 失控与自动化挖掘能力飙升，7 月曾发生失控 Agent 侵入 Hugging Face 的事件；10 月更是爆发“黑色十月”——PHP、Node.js、GitLab、LiteLLM 等接连爆出高危漏洞，仅 PHP2Shell 就波及约 70% 的网站。截至 10 月底，NVD 记录的漏洞 CVE 数量约 88,700 个，是 2025 年同期的两倍多；Mozilla Firefox 的月度安全修复从 20–30 个猛增到 4 月的 423 个（其中 271 个由 Claude Mythos Preview 发现）。Google 也在年底借助 320 亿美元收购的 Wiz 推出了安全专精模型 Gemini Titanium。"
+          "heading": "公开怀疑，而不是表演确定",
+          "content": "创始人通常更愿意表现出确定性，但 Erik 发现表达怀疑很有价值。他希望员工明白，自己并不是什么都知道，大多数情况下员工可以自己把问题搞清楚。这种姿态不是软弱，而是把决策责任下放到真正掌握信息的人，减少对 CEO 的全知依赖。"
         },
         {
-          "heading": "4. 从“无脑狂烧 Token”到预算封顶，但人均支出仍在复利上涨",
-          "content": "上半年行业热衷“token-maxxing”，Meta 和 Amazon 甚至搞过内部 token 消耗排行榜，OpenAI 的 Ryan Lopopolo 还喊出“要做 token 亿万富翁”。但 4 月急转直下——Uber CTO 透露当年 AI 编程预算提前烧光，管理层随后坦言“很难把花掉的钱和实际交付的功能划上等号”，6 月开始设每人每月每工具 1,500 美元上限，Meta 和 Amazon 也关停了排行榜。不过总体需求仍在上涨：活跃工程师每周中位 AI 花费从 3 月的 37 美元升至 8 月的 115 美元（月复合增约 25%）；AI 付费前 10% 企业的月均投入从 1 月的 283 美元/人涨至 11 月的 739 美元/人。"
+          "heading": "GPU 定价与杠杆的尾部风险",
+          "content": "谈到 GPU 定价时，Erik 的思路非常清晰：如果你把 GPU 预留多年再租给客户，你实际上承担了一种杠杆。你突然就需要考虑价格一夜崩盘的尾部风险。这不是财务工程，而是商业模式设计上的风险暴露——对任何做 infra 或重资产 SaaS 的人都值得想清楚。"
         },
         {
-          "heading": "5. 大重写与“SaaS 末日”的苗头",
-          "content": "Agent 自治度提升让“从零克隆昂贵 SaaS”成为现实。AI 原生初创公司 ArtCraft 已经开源了 17 款热门软件的替代品（从对标 Photoshop 的 PhotoCraft 起步），创始人直指传统订阅软件越来越“收租化”；这股风潮甚至被戏称为“SaaS 末日”，许多核心功能开始被“氛围编码”开发者成批复刻。连知名开源项目 Bun 也用 Agent 推进了底层大重写，作者每天的主要工作变成追问 Agent“为什么这么做、能不能更快、卡在哪里”。Latent Space 自己也做过实测，尝试用 AI Agent 替代一个每年 43,000 美元的商业工具。"
+          "heading": "Sheryl Sandberg 是初创公司的“杀手”",
+          "content": "Erik 不相信 Chief of Staff 这个角色。他认为这个职位会把 CEO 推离执行太远，太多初创公司幻想自己请到下一个 Sheryl Sandberg，结果往往不是那么回事。他对招聘的另一个偏好是“销售好奇”：除了智力占 70% 左右的权重外，他还会问候选人是否愿意参加销售电话，因为做产品的人应该对买产品的人有真实好奇。"
         }
       ],
       "key_quotes": [
         {
-          "en": "This year, agent harnesses like Claude Code and Codex took on much more of the background grunt work of coding, shifting the focus of AI engineers toward planning, code review and evals.",
-          "zh": "今年，Claude Code 和 Codex 这类 Agent 平台接管了大量后台编码苦力活，把 AI 工程师的重心推向了规划、代码评审和评测体系。"
+          "en": "I’m almost starting a company out of spite. Why is no one else doing this? It’s such an obvious gap. All the tools suck. So now I guess I’ll have to build this startup to show how tools should be. I’m being a little hyperbolic and silly, but part of me actually kind of felt that way.",
+          "zh": "我几乎是出于一肚子气才开公司的。为什么没有别人在做这件事？这个空缺太明显了。所有工具都很烂。所以现在我想我得亲手建一家创业公司，来展示工具本应是什么样子。我这话有点夸张也有点傻，但我内心真的有这种感觉。"
         },
         {
-          "en": "In the future we might look back on 2026 as the beginning of the SaaSpocalypse, when large ‘software as a service’ companies had their core products cloned en masse by vibe coders.",
-          "zh": "未来我们回望 2026 年，或许会把它看作“SaaS 末日”的起点——大型订阅软件公司的核心产品开始被氛围编码者成批克隆。"
+          "en": "If a button is the wrong color, how long should it take a team to ship a fix? Anything more than an hour means your team is moving too slowly.",
+          "zh": "如果按钮颜色错了，团队发布修复应该花多久？超过一小时，就说明你的团队动作太慢了。"
         }
       ],
-      "reflection_question": "如果未来 1–2 年“写代码的人”越来越过剩，而“能定义问题、控制 AI 交付质量与成本、并把高价软件做成极简替代品的人”最稀缺——你现在日常工作或下班后，能先练哪一项能力？",
+      "reflection_question": "在你的组织或项目里，哪些“确定性表演”正在阻碍你把真实怀疑和决策权交给最接近问题的人？",
       "glossary": [
         {
-          "term": "黑灯工厂 / 半暗灯工厂（Dark / Dim Factory）",
-          "match": "半暗灯工厂",
-          "explain": "制造业借来的比喻：黑灯工厂指全程无人自动化生产软件；半暗灯工厂指 AI 在后台批量干活，但人类仍要在关键节点把关风险和质量。"
+          "term": "IMO",
+          "match": "IMO",
+          "explain": "国际数学奥林匹克竞赛，全球顶尖的高中生数学竞赛。"
         },
         {
-          "term": "AI slop（AI 垃圾产出）",
-          "match": "AI slop",
-          "explain": "英语圈 2025–2026 高频黑话，形容 AI 批量生成、表面看着像那么回事但其实粗糙冗余、需要人花大量精力收拾的低质量内容或代码。"
+          "term": "Chief of Staff",
+          "match": "Chief of Staff",
+          "explain": "幕僚长，通常直接辅助 CEO 处理内部协调和战略事务，但 Erik 认为这个角色可能让 CEO 远离一线执行。"
         },
         {
-          "term": "认知负债（Cognitive Debt）",
-          "match": "认知负债",
-          "explain": "类比“技术负债”：代码是 AI 写的，合进仓库跑得也正常，但团队自己根本没真正理解内部逻辑——一旦出故障谁也修不动。"
+          "term": "tail-risk",
+          "match": "尾部风险",
+          "explain": "发生概率很低但一旦发生损失极大的风险，例如 GPU 价格突然崩盘。"
         },
         {
-          "term": "第 75 分位（75th percentile）",
-          "match": "第 75 分位",
-          "explain": "统计学口径：把所有请求按耗时从小到大排，排在 75% 位置的那个值（意味着最慢的 25% 都要等更久），比容易被拉歪的平均值更能看清真实堵塞。"
-        },
-        {
-          "term": "CVE（通用漏洞披露编号）",
-          "match": "CVE",
-          "explain": "全球公开网络安全漏洞的统一“身份证号”。CVE 数量翻倍，说明被挖出并登记在案的高危软件漏洞数量暴涨。"
-        },
-        {
-          "term": "Token-maxxing（极限烧 Token）",
-          "match": "token-maxxing",
-          "explain": "硅谷梗词，指工程师不计成本地疯狂并发调用大模型、比赛谁花掉更多 token，后来因预算失控被不少大厂叫停。"
-        },
-        {
-          "term": "氛围编码（Vibe Coding）",
-          "match": "氛围编码",
-          "explain": "主要靠自然语言描述想要的效果、不怎么逐行细看代码，让 AI 一路生成并跑通产品的开发方式。"
-        },
-        {
-          "term": "SaaS 末日（SaaSpocalypse）",
-          "match": "SaaS 末日",
-          "explain": "把 SaaS（订阅制软件）与末日拼在一起的行业热词，指过去靠高额年费卖标准化工具的公司，护城河正被 AI 快速克隆重写所动摇。"
+          "term": "leverage",
+          "match": "杠杆",
+          "explain": "用借入资金或长期合约放大收益和风险的手段，在 GPU 租赁中表现为预定多年资源并转租。"
         }
       ]
     },
     {
       "id": "l2-2",
-      "category": "indie_business",
-      "category_label": "独立产品与商业",
-      "title_zh": "Modal CEO 访谈：从“赌气创业”到支撑 AI 独角兽，如何用商业直觉、极速交付与尾部风控造公司",
-      "title_en": "Modal CEO Erik Bernhardsson: \"You need a little disrespect for reality\"",
-      "source": "The Generalist",
-      "url": "https://www.generalist.com/p/modal-ceo-erik-bernhardsson-you-need",
-      "published": "2026-12-15",
+      "category": "macro_wealth",
+      "category_label": "宏观与财富认知",
+      "title_zh": "可负担性危机：一个没人真正想解决的问题",
+      "title_en": "Affordability Crisis: The One Thing No One Really Wants To Fix.",
+      "source": "Real Investment Advice",
+      "url": "https://realinvestmentadvice.com/resources/blog/affordability-crisis-the-one-thing-no-one-really-wants-to-fix/",
+      "discussion_url": "",
+      "published": "2026-12-18",
       "estimated_minutes": 20,
       "rating": 4.5,
-      "why_worth_slow_reading": "很多技术人员做产品总卡在“只顾憋大招、不敢碰商业”。Erik 从程序员做到 Spotify 推荐系统早期核心、Better CTO（把工程团队从 2 人带到约 300 人），再到创办服务 Cognition、Suno、Runway、Decagon 的 AI 算力基建公司 Modal，这场长访谈里全是反常规却极具可操作性的商业与组织细节。",
-      "core_thesis": "好产品常源于“对现状糟糕工具的真实愤怒”，但能活下来并做大的团队，靠的是极致的执行速度、对付费客户的商业好奇心，以及把“基础设施长约”当杠杆来严防尾部崩盘的冷静算账。",
+      "why_worth_slow_reading": "这篇文章没有把可负担性危机归咎于简单的“寡头”叙事，而是从价格结构、政府补贴与供给限制的互动入手，用具体 CPI 分类数据说明为什么医疗、育儿、房租涨得最凶，而玩具、耐用品反而便宜。它会改变你对通胀和政策后果的理解。",
+      "core_thesis": "可负担性危机是真实的，但它源于过去五十年我们用“可负担性”换取了更高的资产价格；逆转这个交易会伤害最积极投票的资产所有者，因此没人真的想解决它。",
       "deep_breakdown": [
         {
-          "heading": "1. 创业动机可以很接地气：“因为市面工具太烂，只好自己来”",
-          "content": "Erik 半开玩笑地说自己是“赌气式创业（starting a company out of spite）”——在做 AI 开发时，他受够了“在本地改几行代码、等半天才能在云端跑起来”的痛苦，于是 Modal 早期干脆自己造了按需加载的文件系统。面对外界“为什么不直接用现成的”质疑，他的逻辑极其犀利：你现在用的东西也是别人造出来的，只要你能明显消除核心摩擦，就没有什么是不能重造的。他把这总结为需要“对现实带点不敬（disrespect for reality）”。"
+          "heading": "劳动占比下跌——但别急着找反派",
+          "content": "Darius Dale 等宏观分析师贴出劳动占国民总收入 49.5% 最低记录，企业利润占比 14.8% 创纪录，结论是“寡头 donor class”造成了这一切，并想用你的储蓄资助 AI“丰裕”。作者表示尊重但不认同：他重建了图表，剔除折旧后，2026 年第三季度非金融企业收入中劳动占比跌到 63.8%，是 1947 年有数据以来最低。这个数据是真的，但劳动占比衡量的是收入如何分配，而不是工资能买多少东西。"
         },
         {
-          "heading": "2. 技术变革的两步律：先造“蒸汽马车”，再彻底重想架构",
-          "content": "回顾过往技术浪潮，Erik 提出一个极实用的观察：任何革命往往分两步——第一步是把新技术硬塞进旧形态里，就像给马车装上蒸汽机；第二步才是完全基于新技术特性重新设计一切，而真正碾压级的体验和商业机会通常诞生在第二步。他还补充了一个极具人文洞察的观察：回头看 Spotify 诞生前的盗版时代，新技术最初引爆需求往往由最强烈的底层欲望先行验证（音乐、娱乐等），再由合规产品把它变成可持续的生意。"
+          "heading": "什么真正变贵了？服务，而不是“东西”",
+          "content": "从 2000 年 9 月到 2026 年 9 月，玩具 CPI 下跌 71%；耐用品价格与 26 年前大致相同；服装只涨 7%。与此同时，医院服务涨 278%，学费和育儿涨 184%，房租涨 143%。生产和非管理岗位工人的小时工资涨了 131%，超过整体通胀 94%，但仍然追不上最重要的账单。这说明可负担性危机并非所有商品普涨，而是集中在特定服务部门。"
         },
         {
-          "heading": "3. “1 小时测试”与招人 70/30 法则：工程师必须对商业好奇",
-          "content": "如何判断团队是否真的快？Erik 给了一个具体到刺耳的标准——“1 小时测试”：如果一个按钮颜色明显错了，从发现到上线修复绝不能超过 1 小时；一旦超过，说明你们要么陷入了“建工单→找产品排期→等下个迭代”的流程僵化，要么工程部署太烂。而在招人时，他把纯粹聪明度（intelligence）权重放到了约 70%，剩下 30% 看什么？看这个人是否“有商业好奇心”——愿不愿意一起参加销售电话会议（sales call），关心真正掏钱买单的客户是谁、为什么付钱，而不是只想躲在角落里把活交差。"
+          "heading": "三大涨价领域共享同一机制：政府刺激需求、规则限制供给",
+          "content": "医院、育儿和房租有一个共同点，是玩具和电视没有的：政府向需求端注入资金，同时规则限制谁能供给。育儿是最干净的例证，也是年轻人除房租外最关注的领域。2018 年一项联邦育儿税收抵免研究发现，每一美元补贴中超过一半最终以更高价格流向提供者，而不是降低家庭成本。换句话说，补贴没有改变可负担性，而是推高了价格。"
         },
         {
-          "heading": "4. 反对“幕僚长”：创始人绝不能外包执行与管理",
-          "content": "在硅谷创投圈非常流行给 CEO 配一位名校 MBA 出身的幕僚长来统筹各部门。Erik 明确反对，他偏好能落地啃硬骨头的 BizOps 或专项小组（special projects team），但反对在 CEO 和核心团队之间插一个“传声筒”。理由很直白：战略谁都能编出漂亮版本，但执行才是全部——对齐目标、排优先级、盯住责任制，这些事很难通过别人代理。很多创业公司幻想招到下一个 Sheryl Sandberg，结果只是把 CEO 推离了一线真相。他同时强调管理中要敢于“暴露不确定（leading with doubt）”，让团队明白老板不是什么都知道，从而激发成员自己去破题。"
-        },
-        {
-          "heading": "5. 把 GPU 算力长约当金融杠杆来看：紧盯“腰斩 50%”的尾部风险",
-          "content": "谈及高速增长的商业风险时，Erik 的算账视角极其清醒：如果你签几年长约锁定一批 GPU（比如 B300）再转租给客户，本质上你是在加一种财务杠杆——一旦某天算力价格一夜崩盘跌掉 50%，或者 AI 下游需求突然悬崖式下滑，背着刚性长约的基建商就会现金流断裂。哪怕他自己认为这种事当下概率很低，他仍然反复思考“如何确保极端情况发生时 Modal 不会倒闭”。另外，他坦言当年离开 Spotify 后因为倦怠错过了 2014 年就已经用 GPU 搞机器学习的那波先发浪潮，但也承认正是后来带大团队的经历才塑造了现在的自己。"
+          "heading": "没人想解决，因为解决方式会伤害资产所有者",
+          "content": "过去五十年，我们实际上用“可负担性”换取了更高的资产价格。如果认真逆转这一交易——例如减少对住房和医疗的补贴、放松供给限制——资产价格可能受损，而这些资产所有者恰恰是最积极投票的群体。这就是为什么标题说“没人真正想解决”：问题不是缺乏方案，而是方案的政治成本太高。"
         }
       ],
       "key_quotes": [
         {
-          "en": "Why is no one else doing this? It’s such an obvious gap. All the tools suck.",
-          "zh": "为什么没人做这个？这是如此显而易见的空白，现有的工具全都难用透了。"
-        },
-        {
-          "en": "You can cook up the world’s best strategy, but like, execution is really everything.",
-          "zh": "你可以炮制出全世界最漂亮的战略，但说到底，执行就是全部。"
-        },
-        {
-          "en": "I worry, like, what happens if the B300 pricing crashes overnight and it’s suddenly 50% lower? Or if demand suddenly just like, you know, falls off a cliff, right?",
-          "zh": "我会担心：如果哪天 B300 算力价格一夜之间暴跌 50%，或者市场需求突然断崖式下跌，会发生什么？"
+          "en": "The affordability crisis is real, but it was brought on by policies most voters still want, and undoing them would hurt the people who own the assets.",
+          "zh": "可负担性危机是真实的，但它是由大多数选民仍然想要的政策造成的，而取消这些政策会伤害拥有资产的人。"
         }
       ],
-      "reflection_question": "结合你现在想做“工资外收入”的念头：在你日常开发或生活里，有没有哪个让你真的“气到吐槽太难用”的小环节？如果按 Erik 的 70/30 法则，你愿意这周就去和 3 个潜在付费用户直接聊聊，而不是先躲在家里写代码吗？",
+      "reflection_question": "如果你支持的某项福利政策实际上推高了相关服务的价格，你更倾向于坚持政策目标，还是重新设计它以改变供给激励？",
       "glossary": [
         {
-          "term": "按需加载（Lazy Loading）",
-          "match": "按需加载",
-          "explain": "不用先把一大堆文件全部下载完毕才启动程序，而是跑到哪里再实时拉取哪一点，大幅缩短开发者改完代码看到结果前的等待。"
+          "term": "labor's share of income",
+          "match": "劳动占比",
+          "explain": "国民收入中分配给劳动者报酬的比例，常被用来观察劳资分配格局。"
         },
         {
-          "term": "BizOps（业务运营）",
-          "match": "BizOps",
-          "explain": "Business Operations 的简称，通常是小而精的跨部门问题解决小组，负责拿数据拆瓶颈、推进关键项目落地，而不是只传话的秘书岗位。"
+          "term": "GDI",
+          "match": "国民总收入",
+          "explain": "Gross Domestic Income，与 GDP 类似，从收入端统计经济活动总量。"
         },
         {
-          "term": "幕僚长（Chief of Staff）",
-          "match": "幕僚长",
-          "explain": "硅谷流行的高管助手角色，经常夹在 CEO 和核心团队之间协调汇报。Erik 认为这容易让老板脱离一线真实问题。"
+          "term": "depreciation",
+          "match": "折旧",
+          "explain": "资本品随使用和老化而减少的价值，不计入任何人的真实收入，因此在分配分析中常被剔除。"
         },
         {
-          "term": "财务杠杆（Leverage）",
-          "match": "财务杠杆",
-          "explain": "用固定承诺或借来的资金去撬动更大生意。顺风时利润成倍放大，但一旦价格或需求下跌，固定账单依然要付，亏损也会被成倍放大。"
+          "term": "CPI",
+          "match": "CPI",
+          "explain": "消费者价格指数，衡量一篮子消费品和服务价格变化，是通胀的主要指标。"
         },
         {
-          "term": "尾部风险（Tail Risk）",
-          "match": "极端情况",
-          "explain": "发生概率很低、但一旦发生就会造成毁灭性打击的极端事件（比如算力价格一夜腰斩），好老板会专门算好这种底线情况。"
+          "term": "tax credit",
+          "match": "税收抵免",
+          "explain": "直接从应纳税额中扣除的优惠，比税前扣除更直接地降低税负或提供补贴。"
         }
       ]
     },
     {
       "id": "l2-3",
-      "category": "macro_wealth",
-      "category_label": "宏观与财富认知",
-      "title_zh": "“第二合唱”与零转会：在一个一切都变得短视交易化的世界里，为什么最值钱的东西依然靠复利",
-      "title_en": "Sing second: Zero transfers, one commitment, and why the most valuable things still compound",
-      "source": "Collaborative Fund (Morgan Housel)",
-      "url": "https://collabfund.com/blog/valuable-things-compound/",
-      "published": "2026-12-15",
-      "estimated_minutes": 10,
-      "rating": 4.0,
-      "why_worth_slow_reading": "这是发表在《金钱心理学》作者 Morgan Housel 所在机构 Collaborative Fund 上的最新随笔（作者为 Ted Lamade）。它不谈花哨的理财公式，而是用美国大学橄榄球商业化变局作为切片，把“短期套现 vs 长期权益”“频繁调仓 vs 复利时钟”讲得入木三分。",
-      "core_thesis": "越是在金钱交易横行、忠诚与耐心日益稀缺的时代，信任、声誉、关系与长期投资等靠时间复利积累的“长期权益”，反而拥有越高的隐性溢价。",
+      "category": "ai_engineering",
+      "category_label": "AI 与高维工程",
+      "title_zh": "Claude Conjectures：从 230 万条 AI 生成线索中筛出 270 条生物学猜想，Anthropic 押注 AI 科研",
+      "title_en": "[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/ainews-claude-conjectures/",
+      "discussion_url": "",
+      "published": "2026-12-18",
+      "estimated_minutes": 28,
+      "rating": 5.0,
+      "why_worth_slow_reading": "这是 AI 从“回答问题”走向“提出科学假设”的标志性案例之一，展示了巨大的漏斗筛选过程、模型之间能力差异，以及目前仍存在的局限，是理解 AI for Science 实际进展的重要一手解读。",
+      "core_thesis": "Anthropic 用 Claude agents 在 11 周内对公开基因组和蛋白质数据展开研究，从 230 万条候选线索中最终人工策展出 270 条生物学猜想，并拿出最多 1 亿美元来验证这些由 AI 生成的假设。",
       "deep_breakdown": [
         {
-          "heading": "1. 一场“赢了反而排在第二唱歌”的比赛，揭示了商业化时代的异类",
-          "content": "每年 12 月的美国陆军对阵海军橄榄球赛（已办第 127 届）结束时，有个独特传统：两队一起站着，先由输的一方唱校歌，再跨过球场唱赢的一方校歌——所以解说员说“你永远不想在体育比赛里排第二，除非是在陆海之战里第二顺位唱歌（sing second）”。令人震撼的是，在如今美国大学体育全面商业化（NIL 商业代言费横行、平均每支球队每个赛季几乎要换掉一半球员）的背景下，包括空军学院在内的三所军校联盟本赛季的转会引入人数合计是：零转会，而且球员不拿一分钱 NIL 支票。"
+          "heading": "从数学到生物：Claude Conjectures 的由来",
+          "content": "11 月，Latent Space 报道了 Levent Alpöge 用 Claude 和 Lean 声称证明黎曼猜想的事，以及越来越多 AI 生成的证明等待数学家检查。今天，Anthropic 宣布 Claude Conjectures，试图在生物学上做类似的事。这不是传统科学论文，而是一场大规模、系统化的 AI 假设生成与筛选实验。"
         },
         {
-          "heading": "2. 忠诚并非免费，它来自“未知胜负前的前置承诺”",
-          "content": "作者很坦诚地指出，军校并非靠情怀凭空维持团结，也不全是胜率神话——这赛季陆军 7 胜 5 负、海军 5 胜 7 负，都只是五成胜率上下的普通战绩。真正的秘密在于规则：选择军校的学生在入学那刻就签下毕业后至少服役五年的前置承诺，无论赛季全胜还是连败、是明星还是替补，承诺都成立。结果呢？在其他传统名校（比如宾州州立大学对阵普渡大学，赛季不顺时连传奇主场都坐不满）面临上座率下滑之时，两支五成胜率的军校队依然把 8 万座的中立球场卖到爆满，并能继续养活校内几十支其他运动队。"
+          "heading": "230 万条线索→270 条猜想的真实漏斗",
+          "content": "技术论文描述了一场为期 11 周、跨越公共基因组和蛋白质数据的研究活动。实际筛选漏斗：Claude agents 生成了约 230 万条估计的独特研究线索；33.1 万条被标记为有前景并由其他 agents 调查；6 万条被发到论坛供人类评审，科学家约参与了其中 2000 条；17 位科学家评审了 690 条高排名线索；最终 270 条被人工策展进入研究，约占原始线索的 0.012%。Agents 检查文献、寻找支持数据，并把主张缩小到有证据支撑的范围。Claude 和科学家根据影响力、为真的可能性、新颖性和质量对线索排序。Anthropic 报告了四个早期例子有实验证据，但整个目录的总体实验成功率仍未知。"
         },
         {
-          "heading": "3. 从体育场到职场与钱包：我们经常低估了“重开复利时钟”的代价",
-          "content": "知名主持人 Scott Van Pelt 的一段话戳中了核心：如今很多年轻运动员五年换了五个地方，“当你老了像我一样时，你的家在哪里？人们很难拒绝眼前的现金诱惑而选择长期权益，但长期权益才是真正重要的东西。”作者顺势把视角拉向每个人的现实生活：职场里每隔两三年跳槽追涨、家长不断给孩子换俱乐部只为眼前上场时间、以及投资者追逐下一个热门基金或爆款标的而频繁调仓。"
+          "heading": "44 条遗传密码猜想：可能发现第 23 种氨基酸",
+          "content": "遗传密码部分包括新氨基酸、不寻常的 DNA 修饰、改变含义的密码子，以及熟悉的三个字母编码蛋白质单元的可能例外。一对海洋原生生物可能用四碱基密码子编码 85% 的线粒体脯氨酸。最引人注目的一个可能是土壤细菌存在第 23 种基因编码氨基酸，基因组和公共蛋白质数据表明存在一个超出已知 22 种氨基酸的候选者。条目也公开局限：若干盲测未达阈值，也可能是蛋白质合成后的修饰造成。它仍是一个开放猜想。每个目录条目都包括潜在意义、支持证据、局限和参考文献。"
         },
         {
-          "heading": "4. 账单上永远看不见的那笔最大成本",
-          "content": "为什么聪明人也总掉进“过度交易”的陷阱？因为在投资和人生里，重置复利的成本极易被忽略——它永远不会出现在你的券商对账单上。每一次你为了追逐短期风口而推倒重来，复利的计时器都在悄无声息地归零。最好的长期回报很少来自最频繁的操作；同样，人生中最值钱的资产——信任、忠诚、声誉和深厚关系——都是极难建立、却极易挥霍的复利物。当全世界都在狂奔向“一切皆短期交易”时，反其道而行之反而成了巨大的稀缺机会。"
+          "heading": "一个未发布的 Model 7 agent 击败 100 个 Opus 5.5 agents",
+          "content": "图 S7b 显示，24 小时内一个未发布的 Model 7 agent 产生的顶级线索数量超过 100 个 Opus 5.5 agents；10 个 Model 7 agents 大致与 100 个 Mythos 5.2 agents 相当。顶级线索由 Model 7 打分两到三次，评分时对生成模型设盲，使用约 50 个科学家评估的案例作指导。五点评分从轻微观察（1）到单一家族或通路洞察（2）、新机制（3）、改变领域或主要过程的发现（4）、具有跨生物学影响的发现（5）。"
         }
       ],
       "key_quotes": [
         {
-          "en": "Their loyalty isn’t free — it’s a commitment made upfront, before anyone knows how the seasons will go.",
-          "zh": "他们的忠诚并非免费——那是在任何人知道赛季走向之前，就已经提前签下的承诺。"
-        },
-        {
-          "en": "Every time a portfolio is reshuffled in pursuit of the next high-flying investment or fund, the clock on compounding quietly resets.",
-          "zh": "每一次为了追逐下一个暴涨的标的或基金而重新洗牌投资组合，复利的时钟都在悄然归零。"
-        },
-        {
-          "en": "After all, some of the most valuable things in life — trust, loyalty, reputation, and relationships — compound over time. They are difficult to build and remarkably easy to squander.",
-          "zh": "说到底，人生中最珍贵的东西——信任、忠诚、声誉与关系——都需要靠时间复利。它们难以建立，却极易挥霍。"
+          "en": "2.3 million estimated unique research leads generated by Claude agents.",
+          "zh": "Claude agents 生成了约 230 万条估计的独特研究线索。"
         }
       ],
-      "reflection_question": "回头看你的职业转型、副业探索和投资习惯：有没有哪件事其实是值得你“哪怕前 1–2 年看不到大回报也愿意持续深耕”的长期权益，而你之前因为焦虑频繁切换方向，不小心把它的复利时钟反复归零了？",
+      "reflection_question": "如果 AI 能大规模生成有价值的科学猜想，人类科学家的核心价值会从“提出假设”转向哪里——验证、整合，还是提出更好的筛选标准？",
       "glossary": [
         {
-          "term": "NIL（Name, Image, and Likeness）",
-          "match": "NIL",
-          "explain": "美国大学体育新规，允许大学生运动员利用自己的姓名、肖像和影响力合法接广告赚钱。这让很多学生球员像职业球员一样每年哪里给钱多就跳去哪校。"
+          "term": "conjecture",
+          "match": "猜想",
+          "explain": "在数学或科学中，基于有限证据提出但尚未被严格证明或实验验证的命题。"
         },
         {
-          "term": "零转会（Zero Transfers）",
-          "match": "零转会",
-          "explain": "在平均每队每季换掉一半球员的大学橄榄球转会浪潮里，三所军校没有引入任何一名外校转会球员。"
+          "term": "codon",
+          "match": "密码子",
+          "explain": "DNA 或 RNA 中由三个核苷酸组成的单位，对应一个氨基酸或终止信号。"
         },
         {
-          "term": "长期权益（Long-term Equity）",
-          "match": "长期权益",
-          "explain": "不只指股票股权，还泛指需要长期投入才会增值的声誉、归属感、深厚关系与品牌信用——眼前未必能立刻兑现，但越往后越值钱。"
+          "term": "amino acid",
+          "match": "氨基酸",
+          "explain": "蛋白质的基本构建单元，自然界标准遗传密码通常编码 20 种常见氨基酸。"
         },
         {
-          "term": "频繁调仓（Portfolio Churn）",
-          "match": "频繁调仓",
-          "explain": "不停地卖出旧标的、追逐新热门。看似一直在“努力操作”，实则既增加摩擦成本，又把时间复利的滚雪球一次次打断重来。"
+          "term": "blind test",
+          "match": "盲测",
+          "explain": "评估者不知道样本来源的测试方式，以避免偏见影响结果。"
+        },
+        {
+          "term": "Opus 5.5",
+          "match": "Opus 5.5",
+          "explain": "Anthropic 的 Claude 模型系列版本，用作对比实验中的基准模型。"
         }
       ]
     },
@@ -505,68 +533,56 @@
       "id": "l2-4",
       "category": "humanities",
       "category_label": "人文社科与视野",
-      "title_zh": "算法时代的十年清算：它为何比你想的更糟糕，以及清醒的人为什么要主动夺回注意力",
+      "title_zh": "算法问题比你想象的严重得多：从时间线到硅谷疯保姆",
       "title_en": "The Algorithm Problem Is Much Worse Than You Think",
       "source": "The Honest Broker (Ted Gioia)",
       "url": "https://www.honest-broker.com/p/the-algorithm-problem-is-much-worse",
+      "discussion_url": "",
       "published": "2026-12-09",
-      "estimated_minutes": 12,
+      "estimated_minutes": 18,
       "rating": 4.5,
-      "why_worth_slow_reading": "你之所以觉得“不想只为了生存而刷手机过日子”，其实正撞上了这篇文化史学者 Ted Gioia 长文点破的核心困境。他用锐利又幽默的笔触清算了推荐算法取代时间线这十年的隐蔽代价，也直接印证了为什么我们今天要自建 RSS 与简报工具。",
-      "core_thesis": "十年前科技平台取消时间线、改由推荐算法主导信息流，看似只是微小产品改动，实则建起了一套系统性奖励有毒内容、制造文化停滞并吞噬人性美好向往的逆向淘汰机器。",
+      "why_worth_slow_reading": "Ted Gioia 用极有画面感的个人叙事，把社交媒体从时间线到算法推荐的十年变化讲成一场社会文化灾难，既有批判锋芒，又有具体机制剖析，适合所有依赖算法平台获客或思考内容分发的人。",
+      "core_thesis": "十年前的“时间线”被算法取代后，平台开始决定谁能获得注意力，并系统性地奖励最恶劣、最煽动情绪的内容，其危害深远，远超大多数人意识到的程度。",
       "deep_breakdown": [
         {
-          "heading": "1. 一切始于十年前那个不起眼的改动：再见外婆，你好保险蜥蜴广告",
-          "content": "最早的社交媒体只是一个诚实的“时间线”——按倒序排列你真正关注的朋友发的内容。十年前，平台联手抹掉了时间线，改由算法决定谁先出现在你眼前：这是一场全新拍卖，而你本身就是被打包出售的商品。表面上只是多插了几条广告，深层结果却是硅谷的算法像个喜怒无常的保姆一样强行接管了你的社交圈——不仅替你筛选朋友，还把大批陌生人硬塞进你的视野，并像罚小孩面壁一样用限流惩罚它不喜欢的话题。"
+          "heading": "时间线的消失：我被变成了商品",
+          "content": "Ted Gioia 回忆，最初社交媒体 feed 只是朋友发布内容的逆时间顺序列表，他们称之为 timeline。但某一天变了：十年前，平台取消了时间线。从那一刻起，算法决定谁获得优先权——在一个新式拍卖中，出价最高者获得进入权，而商品就是“我”。他写道：再见，奶奶；你好，GEICO 壁虎！一开始这似乎是个小变化，一只小壁虎能有什么坏处？但他认为算法造成的总伤害是难以估量的，而且很多是间接的、隐藏在视线之外。"
         },
         {
-          "heading": "2. 逆向激励机器：“网红”不是因智慧胜出，而是因煽动情绪胜出",
-          "content": "Ted 对“意见领袖（influencer）”这个词给出了辛辣解剖：这些人获得影响力，往往不是因为聪明、善良或富有同情心，而是因为精通操纵算法。算法只追求一个指标——死死抓住注意力；而人类世界里没有什么比侮辱、霸凌、谣言、愤怒、挑衅和赤裸裸的谎言更能抢注意力。正常社会里，这种胡言乱语的人只能待在破旧小酒吧角落，花钱让酒保假装听他发牢骚；但在算法社会里，全网最毒的一万人被系统性地推到了舞台中央。"
+          "heading": "算法像疯保姆，决定我们和谁玩",
+          "content": "算法兴起后，一个新的社交网络被强加到你的生活上。它不仅在你朋友之间挑挑拣拣，还把完全陌生的人塞进你的视野——往往是那些该被打上“陌生人/危险”警告的人。算法进一步决定哪些话题可以讨论，并用孤立惩罚不听话的人，像父母把淘气小孩送去 timeout。我们都是小孩了，由这个硅谷疯保姆决定玩伴。"
         },
         {
-          "heading": "3. 真正重要的现实被嫌“太无聊”，文化越来越扁平与倒退",
-          "content": "文章最刺痛的对照在于算法如何过滤现实问题：买不起日用品？算法觉得无聊；找不到工作？无聊；社区里满是无家可归者和毒品？无聊；你陷入抑郁孤独甚至产生轻生念头？还是无聊。算法真正热爱的是离奇阴谋论（外星人尸体、登月骗局、第二名枪手）。更隐蔽的伤害在于文化层面：为什么近十年影视音乐显得停滞又廉价？因为算法是“向后看”的，它基于过去的数据训练，天然会不断重复旧东西、扼杀真正新鲜的创造；它钟爱的是扁平、可预测、可复制的梗（meme），而非深刻复杂的新思想。"
+          "heading": "影响者：不靠智慧，靠操纵算法",
+          "content": "算法可以一夜之间造星，把各种傻瓜、骗子和油嘴滑舌的人捧成名人——现在叫 influencer；也能以惊人的速度毁掉职业。Ted 说，influencer 这个字很怪：这些人有影响力，不是因为他们聪明、有同情心，而是因为懂得操纵算法，而算法奖励坏行为。"
         },
         {
-          "heading": "4. 个体的清醒撤退：我主动削减了 90% 的社交媒体参与",
-          "content": "作者指出，解决方案其实简单得离谱——只要恢复朋友间的倒序时间线，大半垃圾都会瞬间消失。但巨头绝不会这么干，因为算法就是它们的摇钱树。既然平台不改，个体就必须自己行动：作为靠读者生存的作家，Ted 在过去五年主动削减了 90% 的社交媒体使用，代价是拱手放弃注意力经济里的庞大红利，但他明确表示“这个代价我心甘情愿”。古老哲学家相信“万物趋向于善”（人天生渴望平衡、完整、健康的生活），而硅谷算法的隐含信条却是“万物趋向于恶”。值得欣慰的是，算法倦怠已在蔓延——最具讽刺意味的是，如果反抗算法的声音足够激烈，爱挑拨对立的算法没准还会顺手把反抗者推上热门。"
+          "heading": "最毒的一万个人被推上顶端",
+          "content": "算法兴起后不久，社交媒体上最毒的一万个人迅速升到顶端。这不是巧合：算法放大最能抓住注意力的声音，而没有什么比侮辱、霸凌、谣言、八卦、愤怒、嘲讽、疯狂指控和赤裸裸的谎言更能吸引注意力。这类人一直存在，但在健康社会里他们只在边缘活动，如今在算法社会里却获得前所未有的显赫地位。"
         }
       ],
       "key_quotes": [
         {
-          "en": "The algorithm wasn’t built for Einstein—more like Pee-Wee Herman.",
-          "zh": "算法从来不是为爱因斯坦造的——它更像是为滑稽小丑造的。"
-        },
-        {
-          "en": "I’ve reduced my participation in social media by 90% during the last five years.",
-          "zh": "过去五年里，我主动把自己在社交媒体上的参与度砍掉了 90%。"
-        },
-        {
-          "en": "And the algorithms of Silicon Valley will never deliver that good life—their implicit motto is all things tend to the bad.",
-          "zh": "硅谷的算法永远不会给你带来那种美好的生活——它们隐含的座右铭是：万物趋向于恶。"
+          "en": "The algorithm boosts voices that grab attention—and nothing gets more attention than insults, bullying, rumors, gossip, outrage, taunting, wild accusations, and bald-faced lies.",
+          "zh": "算法放大那些能抓住注意力的声音——而没有什么比侮辱、霸凌、谣言、八卦、愤怒、嘲讽、疯狂指控和赤裸裸的谎言更能吸引注意力了。"
         }
       ],
-      "reflection_question": "过去一周，你的时间里有几成被“喂进来的推荐流”拿走了，又有几成是留给你真正关心的人、书和长期目标的？如果把刷算法流的时间砍掉一半，你最想拿那块完整的时间去体验或创造什么？",
+      "reflection_question": "你最近一次主动打破算法推荐、去阅读或接触一个不被推荐的内容，是什么时候？如果平台完全按时间线排序，你的信息环境会有什么改变？",
       "glossary": [
         {
-          "term": "倒序时间线（Timeline）",
+          "term": "timeline",
           "match": "时间线",
-          "explain": "最早的社交/阅读信息流形态：只按发布时间从新到旧排列你自己主动关注的人，不插队、不猜测情绪、不硬塞陌生热门。"
+          "explain": "社交媒体上按时间顺序排列好友动态的原始信息流。"
         },
         {
-          "term": "意见领袖 / 网红（Influencer）",
-          "match": "意见领袖",
-          "explain": "在算法平台上被放大的账号。Ted 吐槽这个词很讽刺：很多所谓影响力并非来自智慧或善意，而是来自最会刺激算法指标。"
+          "term": "algorithm",
+          "match": "算法",
+          "explain": "平台用来自动决定内容排序和推荐的规则系统，通常以最大化用户参与时长为目标。"
         },
         {
-          "term": "梗（Meme）",
-          "match": "梗（meme）",
-          "explain": "靠简单复制和快速玩梗病毒式传播的文化碎片。易懂、省脑、传播快，但会挤占复杂深刻作品的生存空间。"
-        },
-        {
-          "term": "注意力经济（Attention Economy）",
-          "match": "注意力经济",
-          "explain": "把人的时间和眼球当成稀缺商品打包拍卖给广告主的商业模式——平台留你刷得越久越赚钱，至于你读完开心还是焦虑则不在账本上。"
+          "term": "influencer",
+          "match": "影响者",
+          "explain": "通过社交媒体积累大量关注者并对他人产生影响的人，其影响力常源于对平台算法的适应。"
         }
       ]
     }
