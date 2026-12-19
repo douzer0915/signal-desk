@@ -200,7 +200,7 @@ def resolve_max_tokens(base_url: str, model: str) -> int:
         except ValueError:
             pass
     if "gemini" in model.lower() or "generativelanguage.googleapis.com" in base_url.lower():
-        return 24576
+        return 32768
     return 8192
 
 
@@ -211,7 +211,7 @@ def resolve_reasoning_effort(model: str) -> str:
     if raw_val:
         return raw_val
     if "gemini-4-carbon" in model.lower():
-        return "medium"
+        return "high"
     return ""
 
 
