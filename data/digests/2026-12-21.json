@@ -1,0 +1,447 @@
+{
+  "date": "2026-12-21",
+  "issue_title": "AI 自主性与货币新形态：从暗工厂到代币化存款的跨域信号",
+  "editor_note": "本期聚焦 AI 在科学发现与软件开发中的自主性突破，同时捕捉到短期国债收益率飙升与央行对 AI 货币政策影响的讨论，宏观与科技形成共振。独立产品与人文视野亦提供从无限画布浏览器到车载字体设计的微观视角。",
+  "generated_by": "deepseek-v4-pro",
+  "l1_briefing": [
+    {
+      "id": "l1-1",
+      "category": "ai_engineering",
+      "category_label": "AI 与高维工程",
+      "title_zh": "Show HN：一个用于深挖兔子洞的网络浏览器",
+      "title_en": "Show HN: A web browser for going down rabbit holes",
+      "source": "Hacker News Front Page",
+      "url": "https://news.ycombinator.com/item?id=50975131",
+      "discussion_url": "https://news.ycombinator.com/item?id=50975131",
+      "published": "2026-12-20",
+      "read_minutes": 4,
+      "rating": 4.0,
+      "paragraphs": [
+        "独立开发者 John 在 HN 上分享了他的实验性产品 Canvas Browser。他受工作中 canvas 式 UI 的启发，思考能否将同样的用户体验应用到浏览互联网上。经过几个月开发，他发布了这个工具：不用打开标签页，而是在无限画布上打开网页。Option+点击链接会在来源旁边打开新页面，用户可以自由移动、缩放页面，缩小视图看到整个“兔子洞”，或者按空格进入“Focus 模式”正常浏览。",
+        "John 强调产品是免费的、还非常早期，目前仅支持 macOS 15+（Apple Silicon），多平台支持是他第一优先事项。技术栈上，macOS 应用用 Swift 编写，画布引擎用 Rust，Chromium 驱动网页渲染。他提到这个副业也是他重新学习 Swift 的借口（自 2014 年以来变化很大）。",
+        "John 坦言不确定这种 UX 是否对每个人都更好，但他在深度研究时非常享受，因为他不一定想少开标签页，而是想记住当初打开它们的理由。他邀请大家反馈，无论好坏。"
+      ],
+      "takeaway_for_me": "这个产品体现了一种“空间化浏览”的思维，把标签页的线性堆叠变成二维上下文网络，适合研究者保留思维脉络。作为独立产品，其商业路径尚不清晰，但值得关注 canvas 型 UI 在复杂信息消费中的潜力。",
+      "glossary": [
+        {
+          "term": "canvas UI",
+          "match": "canvas like UIs",
+          "explain": "画布式用户界面，类似无限白板，将内容平铺在二维空间而非堆叠在标签页中。"
+        },
+        {
+          "term": "Apple silicon",
+          "match": "Apple silicon",
+          "explain": "苹果自研的 ARM 架构芯片（如 M 系列），取代了以往的 Intel 处理器。"
+        }
+      ]
+    },
+    {
+      "id": "l1-2",
+      "category": "ai_engineering",
+      "category_label": "AI 与高维工程",
+      "title_zh": "Datasette Lite 成为一个可复用 Web Component",
+      "title_en": "The Web Component (Datasette Advent Day 20)",
+      "source": "Simon Willison's Weblog",
+      "url": "https://simonwillison.net/2026/Dec/20/datasette-lite-web-component/",
+      "discussion_url": "",
+      "published": "2026-12-20",
+      "read_minutes": 2,
+      "rating": 3.5,
+      "paragraphs": [
+        "Datasette Lite 使用 Pyodide 和 WebAssembly 完全在浏览器中运行 Datasette。直到最近，在自己的网站上自托管 Datasette Lite 一直是一个没有文档且繁琐的过程。Simon Willison 刚刚发布了一个 datasette-lite npm 包，将 Datasette Lite 变成可复用的 Web Component，可以通过 npm 安装或直接从 CDN 加载。",
+        "新的 Datasette Lite Web Component 配置工具提供了一个 UI 来配置 Datasette Lite，并生成可复制粘贴的 HTML，你可以将其嵌入任何应用，从 UNPKG 加载并展示你自己的数据。"
+      ],
+      "takeaway_for_me": "将复杂工具封装为 Web Component 是降低集成门槛的实用策略，尤其对独立开发者而言，这种“可嵌入组件”模式能快速触达更多场景，也展示了 Pyodide/WebAssembly 在浏览器端跑完整应用的能力。",
+      "glossary": [
+        {
+          "term": "Web Component",
+          "match": "Web Component",
+          "explain": "一组浏览器原生 API，允许开发者创建可复用、封装的自定义 HTML 元素。"
+        },
+        {
+          "term": "Pyodide",
+          "match": "Pyodide",
+          "explain": "将 Python 解释器和科学计算库编译为 WebAssembly，使 Python 能在浏览器中运行。"
+        }
+      ]
+    },
+    {
+      "id": "l1-3",
+      "category": "ai_engineering",
+      "category_label": "AI 与高维工程",
+      "title_zh": "“暗工厂纯属扯淡”——Atlassian CEO 谈 AI 时代团队协作",
+      "title_en": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/atlassian/",
+      "discussion_url": "",
+      "published": "2026-12-18",
+      "read_minutes": 6,
+      "rating": 4.5,
+      "paragraphs": [
+        "当 swyx 在 2015 年 Atlassian IPO 时写看多报告，公司收入约 3 亿美元；十年后达到 70 亿美元 ARR，核心问题不变：如何给团队提供在最重要工作上协作所需的上下文（这次是加入 agents）。本期 Latent Space 播客采访了 Atlassian CEO Mike Cannon-Brookes，涵盖多个高密度话题。",
+        "节目深入 Atlassian 内部实践：Eduardo Sonnino 和 David Hoang 的 Story Factory 以及像素级 Loom 复制品；如何带 agent 去开会 vs 派它替你去；Jira 如何将规格和团队决策连接到 Claude Code、Codex 和 Cursor；Teamwork Graph 如何为一个 Jira issue 挑选上下文，Rovo 使其跨应用可搜索；DX 从 500 多个组织、34 万多名工程师中学习到了什么。",
+        "关键数据：10 月份 AI 占合并代码的比例达到 70%，但有多少留存？还讨论了如何让你的最佳 AI 工程师走出“巫师塔”进入“城镇广场”；Dex Horthy 的 No AI Slop 宣言以及哪些变更可以安全跳过人工审查；如果按故事点付费，谁来估算工作？以及 Atlassian 内部如何使用 Dia，为何浏览器需要 Linux VM 才能玩井字棋。节目最后还提供了 Atlassian 的 AI SDLC Index。"
+      ],
+      "takeaway_for_me": "访谈密度极高，从工程工具到组织文化均有涉及。最值得关注的是“AI 占合并代码 70%”这一数字，但留存问题暗示短期生产力与长期代码质量之间的张力，对全栈团队有直接借鉴意义。",
+      "glossary": [
+        {
+          "term": "ARR",
+          "match": "ARR",
+          "explain": "年度经常性收入，衡量订阅制或 SaaS 公司每年可重复获得的收入。"
+        },
+        {
+          "term": "agent",
+          "match": "agents",
+          "explain": "智能体，指能自主执行多步任务、调用工具并做出决策的 AI 系统。"
+        },
+        {
+          "term": "story point",
+          "match": "story point",
+          "explain": "故事点，敏捷开发中用于估算用户故事相对复杂度的工作量单位。"
+        },
+        {
+          "term": "SDLC",
+          "match": "SDLC",
+          "explain": "软件开发生命周期，涵盖从需求、设计、编码、测试到部署维护的全过程。"
+        }
+      ]
+    },
+    {
+      "id": "l1-4",
+      "category": "macro_wealth",
+      "category_label": "宏观与财富认知",
+      "title_zh": "美国1年期国债收益率升至4.74%，为2024年以来最高；收益率曲线可能重新倒挂",
+      "title_en": "Treasury 1-Year Yield Hits 4.74%, Highest since 2024. Yield Curve Could Re-Invert as Short-Term Treasury Yields Surge",
+      "source": "Wolf Street",
+      "url": "https://wolfstreet.com/2026/12/19/treasury-1-year-yield-hits-4-74-highest-since-2024-yield-curve-could-re-invert-as-short-term-treasury-yields-surge/",
+      "discussion_url": "",
+      "published": "2026-12-19",
+      "read_minutes": 5,
+      "rating": 4.5,
+      "paragraphs": [
+        "Wolf Street 报道，美国 1 年期国债收益率触及 4.74%，为 2024 年以来的最高水平。短期国债收益率近期飙升，文章指出收益率曲线可能重新倒挂。",
+        "文章强调存在许多情景和可能结果，并给出了其中四种。虽然原文未逐字展开，但标题已明确信号：市场对短期利率的定价出现显著上行，期限溢价或通胀预期正在发生变化。"
+      ],
+      "takeaway_for_me": "短期收益率快速上行往往反映市场对央行政策路径或通胀风险的重新定价，收益率曲线重新倒挂是传统衰退预警信号。作为宏观周期爱好者，应持续跟踪 1 年期与更长期限利差的变化。",
+      "glossary": [
+        {
+          "term": "yield curve",
+          "match": "yield curve",
+          "explain": "收益率曲线，描画不同期限国债收益率之间的关系，通常短期低于长期。"
+        },
+        {
+          "term": "invert",
+          "match": "Re-Invert",
+          "explain": "倒挂，指短期国债收益率高于长期国债收益率，历史上常预示经济衰退。"
+        }
+      ]
+    },
+    {
+      "id": "l1-5",
+      "category": "macro_wealth",
+      "category_label": "宏观与财富认知",
+      "title_zh": "AI 与供给冲击时代的货币政策",
+      "title_en": "Monetary policy in the age of AI and supply shocks",
+      "source": "BIS Central Bank Speeches",
+      "url": "https://www.bis.org/speeches/20261218-monetary-policy-age-ai-and-supply-shocks",
+      "discussion_url": "",
+      "published": "2026-12-18",
+      "read_minutes": 6,
+      "rating": 4.0,
+      "paragraphs": [
+        "这是法国央行行长 Emmanuel Moulin 于 2026 年 12 月 7 日在 CEPR（经济政策研究中心）巴黎研讨会上发表的演讲，由国际清算银行（BIS）央行演讲库收录。",
+        "演讲标题为“AI 与供给冲击时代的货币政策”。从标题判断，演讲可能探讨了人工智能如何改变生产率、通胀动态和劳动力市场，以及在供给冲击频繁的环境下央行应如何调整政策框架。具体内容未在摘要中展开，但央行官员开始系统讨论 AI 对货币政策的影响本身就是一个值得关注的信号。"
+      ],
+      "takeaway_for_me": "AI 已从科技叙事进入宏观政策制定者的视野。对关注利率周期的读者来说，这意味着未来的货币政策可能会考虑 AI 带来的供给端改善或冲击，从而影响通胀和利率路径。",
+      "glossary": [
+        {
+          "term": "supply shocks",
+          "match": "supply shocks",
+          "explain": "供给冲击，指突然改变生产成本或产能的事件（如能源价格暴涨），影响通胀和产出。"
+        },
+        {
+          "term": "monetary policy",
+          "match": "monetary policy",
+          "explain": "货币政策，央行通过调整利率、货币供应等手段来影响经济活动与通胀。"
+        }
+      ]
+    },
+    {
+      "id": "l1-6",
+      "category": "indie_business",
+      "category_label": "独立产品与商业",
+      "title_zh": "从聊天到智能体再到探索：AI 演进的第三步",
+      "title_en": "From Chat to Agents to Exploration",
+      "source": "Tomasz Tunguz",
+      "url": "https://tomtunguz.com/from-chat-to-agents-to-exploration/",
+      "discussion_url": "",
+      "published": "2026-12-17",
+      "read_minutes": 5,
+      "rating": 4.5,
+      "paragraphs": [
+        "Tomasz Tunguz 引用 Anthropic 论文指出，其 26% 的研究由运行开放目标的 agent 完成。这为 AI 演进故事增加了第三部分：问答是我们最初使用 AI 的方式（ChatGPT），然后学会开发 agents——可以接收 10 个项目的列表并并行处理的系统，如 Dots、Grokbot、Muse。虽然这种扩散仍处早期，但极其强大。",
+        "那些工作流大多是在进行中的、半重复性的，随着时间推移将由越来越小的模型和技能蒸馏（skill distillation）处理。第三步是探索：AI agent 踏上冒险去识别新的机会领域。作者决定测试这一想法，并给出了实验设计。",
+        "作者认为 AI 探索者需要五样东西：Missions（明确的目标与边界，让 swarm 知道要解决什么问题）；Evaluation criteria（明确的通过/失败规则，让 agents 判断候选解决方案）；Shared learnings（记录有效与失败的持久日志）；Thompson sampling（平衡探索未尝试路径与利用已知路径）。"
+      ],
+      "takeaway_for_me": "从执行到探索的转变意味着 AI 应用可以从自动化现有流程升级为主动发现新机会。对独立开发者而言，可以利用 agent 进行市场扫描、产品构思和策略测试，而不仅是完成重复任务。",
+      "glossary": [
+        {
+          "term": "agents",
+          "match": "agents",
+          "explain": "智能体，能自主执行多步任务、调用工具并做出决策的 AI 系统。"
+        },
+        {
+          "term": "Thompson sampling",
+          "match": "Thompson sampling",
+          "explain": "汤普森采样，一种用于平衡探索（尝试新选项）与利用（选择已知最佳选项）的算法。"
+        },
+        {
+          "term": "skill distillation",
+          "match": "skill distillation",
+          "explain": "技能蒸馏，将大模型的能力迁移到更小、更高效的模型上。"
+        }
+      ]
+    },
+    {
+      "id": "l1-7",
+      "category": "humanities",
+      "category_label": "人文社科与视野",
+      "title_zh": "车载字体选择会影响反应时间",
+      "title_en": "In-Car Font Choice Can Affect Response Time",
+      "source": "Nautilus",
+      "url": "https://nautil.us/in-car-font-choice-can-affect-response-time-1287774/",
+      "discussion_url": "",
+      "published": "2026-12-20",
+      "read_minutes": 2,
+      "rating": 3.5,
+      "paragraphs": [
+        "Nautilus 报道了一项关于车载通知设计的研究。文章开头指出，人们对车载通知投入了大量思考。标题点明：车内字体选择竟然会影响驾驶员的反应时间。",
+        "虽然原文未在摘要中展开具体实验细节，但这一发现揭示了在安全关键场景中，看似微小的字体设计可能通过影响认知负荷和可读性，改变驾驶者的响应速度。"
+      ],
+      "takeaway_for_me": "微观设计细节在特定场景下可能产生显著影响，提醒产品开发者关注字体、排版等看似无关紧要的元素，尤其是在涉及安全和效率的界面中。",
+      "glossary": [
+        {
+          "term": "in-car notifications",
+          "match": "in-car notifications",
+          "explain": "车载系统显示的提示信息，如导航、来电、车辆状态等，需要驾驶员在行驶中快速识别。"
+        }
+      ]
+    }
+  ],
+  "l2_deep_reads": [
+    {
+      "id": "l2-1",
+      "category": "indie_business",
+      "category_label": "独立产品与商业",
+      "title_zh": "未来汽车之形：与 TELO Trucks CEO 的深度对谈",
+      "title_en": "The Shape of Cars to Come",
+      "source": "Not Boring",
+      "url": "https://www.notboring.co/p/the-shape-of-cars-to-come",
+      "published": "2026-12-08",
+      "estimated_minutes": 35,
+      "rating": 4.5,
+      "why_worth_slow_reading": "这篇长文深入汽车行业历史、制造、经济学与新技术，尤其适合理解当下电动车与小型卡车机会，同时是创始人决策思路的绝佳案例。作者与 TELO Trucks CEO Jason Marks 的对谈充满即兴的行业洞察，并配有大量视觉材料。",
+      "core_thesis": "在 2026 年全球供应链危机、能源价格波动与中国技术崛起背景下，TELO Trucks 创始人 Jason Marks 认为，小型化、更高效率的汽车设计将在新交通时代占据一席。文章通过回顾汽车工业设计、制造、经济与人物历史，解释为什么现在正是建造 TELO 这样的产品的时机。",
+      "deep_breakdown": [
+        {
+          "heading": "与 Jason Marks 的邂逅：一场即兴的行业历史课",
+          "content": "作者几个月前通过 Tsung Xu（曾与作者合著《Expanding the Radius of Daily Life》）认识了 TELO Trucks 的 CEO Jason Marks。作者此前在 Twitter 上看到过 TELO 卡车照片，一直对小型卡车背后的思考感到好奇。交谈中，Jason 即兴展开了一场关于汽车工业设计、制造、经济学、人物和最新技术发展的精彩讲述，解释了为什么现在正是建造 TELO 这样的东西的时机，以及这是他一生都在等待的机会。作者对此非常兴奋，听完立刻要求把一切写下来，Jason 同意了，并配上了大量汽车行业视觉材料。"
+        },
+        {
+          "heading": "移动需求驱动一切发明",
+          "content": "文章指出，人类想要更快、更高效、更自主地在世界上移动的欲望，催生了现代几乎所有伟大发明。最快的技术进步往往发生在全球经济最动荡的时期——无论是疾病抑制经济产出、战时生产激增，还是全球竞争力转变投资方向。2026 年正是这样一个动荡时刻：2020 年 COVID-19 大流行后的供应链灾难、中东冲突改变能源成本、以及中国在全球 AI 竞赛中的技术主导地位崛起，所有这些都在同时发生。"
+        },
+        {
+          "heading": "并非所有创新都被采纳",
+          "content": "然而，即使在全球经济处于历史拐点时，并非每一项“创新”交通发明都能被行业迅速采纳。文章暗示，交通领域的创新面临着复杂的制造、经济与消费者接受度障碍。Jason 的对谈深入了这些角落，试图说明为什么 TELO 的小型卡车设计有可能打破既有范式。"
+        },
+        {
+          "heading": "赞助商与影响力",
+          "content": "本期 Not Boring 由非营利组织 GiveDirectly 赞助。GiveDirectly 开创了一种经过实证的扶贫方式：直接给极端贫困人群现金，不附带任何条件，让他们自己决定如何最好地改善生活。凭借一部基础手机和一张 SIM 卡，已有超过 200 万人从 GiveDirectly 获得了超过 10 亿美元。没有中间商、没有物资仓库、没有附加条件，研究表明无条件现金比传统援助更有效、更高效。文章提供 1.5 倍配捐，每 100 美元可变成 150 美元。"
+        }
+      ],
+      "key_quotes": [],
+      "reflection_question": "在一个供应链重构、能源转型与 AI 主导的新时代，交通领域的“小型化”是否只是短暂趋势，还是代表着未来十年的结构性机会？作为独立产品思考者，你如何从宏观动荡中找到属于自己的“刚刚好”的市场切入点？",
+      "glossary": [
+        {
+          "term": "supply chain disasters",
+          "match": "supply chain disasters",
+          "explain": "供应链灾难，指疫情、地缘冲突等导致的全球生产与物流中断。"
+        },
+        {
+          "term": "no strings attached",
+          "match": "no strings attached",
+          "explain": "不附带任何条件，此处指 GiveDirectly 的现金援助不要求受助者满足特定用途。"
+        }
+      ]
+    },
+    {
+      "id": "l2-2",
+      "category": "macro_wealth",
+      "category_label": "宏观与财富认知",
+      "title_zh": "创造代币化货币：稳定币与代币化银行存款的货币设计比较",
+      "title_en": "Creating Tokenized Money",
+      "source": "Liberty Street Economics (NY Fed)",
+      "url": "https://libertystreeteconomics.newyorkfed.org/2026/12/creating-tokenized-money/",
+      "published": "2026-12-17",
+      "estimated_minutes": 20,
+      "rating": 4.5,
+      "why_worth_slow_reading": "从货币设计角度比较稳定币与代币化银行存款，阐述货币三大关键特性，并引用历史教训，对理解稳定币和未来货币体系至关重要。这是纽约联储官方博客的一手分析，兼具理论与现实意义。",
+      "core_thesis": "稳定币和代币化银行存款等新型货币工具必须满足货币的三大传统特征——安全性、平价接受和互操作性。文章分析它们如何提供这些特性，并指出提供这些特征对私人发行者不易，历史上有许多失败案例。",
+      "deep_breakdown": [
+        {
+          "heading": "货币的三大关键特征",
+          "content": "任何形式的货币都必须提供安全性：持有者需要确信它能保值，从而能够进行支付。风险会带来不对称信息：如果有人想用有风险的资产支付给你，你可能会担心他知道其价值可能下跌。评估有风险资产太耗时费力，不适合日常支付。相反，当货币安全时，它可以被“no questions asked”地接受。货币最好还具有平价接受，即一美元永远值一美元。短期国库券是安全的，但其价格随市场条件变动。即使货币价值的小幅波动也可能导致购买失败或账单部分未付。第三个关键特征是互操作性：即使他人不使用与付款方相同的银行、发行人或网络，货币是否会被接受？一种不被普遍接受的货币用途有限。"
+        },
+        {
+          "heading": "历史教训：私人发行货币的困难",
+          "content": "对私人货币发行者来说，提供这三大特征并不容易，历史上充满了失败案例。在美国内战前，银行发行的票据通常以州政府债券为抵押。这种货币并不总是安全的：这些债券价值的下跌导致了银行倒闭和票据持有人的损失。内战后，票据由更安全的美国国债支持，但由于赎回摩擦，它们仍然没有按平价流通。这些历史经验为现代货币提供了教训。"
+        },
+        {
+          "heading": "稳定币与代币化存款面临同样挑战",
+          "content": "稳定币和代币化银行存款同样面临这些挑战。文章接下来的部分将描述它们各自在提供货币关键特征方面的做法。稳定币和银行存款都是发行人的负债，发行人持有资产以确保能够履行这些负债。作者 Todd Keister 从货币设计视角比较两者的不同方法，并预告将在后续文章中考虑使用稳定币与代币化存款的宏观经济影响。"
+        }
+      ],
+      "key_quotes": [
+        {
+          "en": "When money is safe, it can be accepted with 'no questions asked.'",
+          "zh": "当货币安全时，它可以被“不问问题”地接受。"
+        },
+        {
+          "en": "A form of money that is not commonly accepted is of limited use.",
+          "zh": "一种不被普遍接受的货币用途有限。"
+        }
+      ],
+      "reflection_question": "在稳定币与代币化存款快速发展的今天，我们是否正在重演 19 世纪美国私人发行货币的历史？作为财富管理者，如何评估这些新型货币工具的安全性、平价性与互操作性？",
+      "glossary": [
+        {
+          "term": "stablecoins",
+          "match": "stablecoins",
+          "explain": "稳定币，一种旨在维持稳定价值（通常与法定货币挂钩）的加密货币，如 USDC、USDT 等。"
+        },
+        {
+          "term": "tokenized deposits",
+          "match": "tokenized bank deposits",
+          "explain": "代币化银行存款，将传统银行存款表示为区块链上的代币，以利用分布式账本进行结算。"
+        },
+        {
+          "term": "par acceptance",
+          "match": "par acceptance",
+          "explain": "平价接受，指货币工具始终按面值被接受，一美元永远值一美元。"
+        }
+      ]
+    },
+    {
+      "id": "l2-3",
+      "category": "ai_engineering",
+      "category_label": "AI 与高维工程",
+      "title_zh": "2026 年 AI 软件开发五大趋势：从暗工厂到 token-maxxing",
+      "title_en": "Top 5 AI Software Development Trends of 2026",
+      "source": "Latent Space",
+      "url": "https://latent.space/p/top-5-ai-dev-trends-2026/",
+      "published": "2026-12-17",
+      "estimated_minutes": 25,
+      "rating": 4.5,
+      "why_worth_slow_reading": "年度五大趋势总结，涵盖从后台编码代理到“暗工厂”概念、软件工厂、token-maxxing 和成本控制，对工程师极具前瞻性。作者自 2023 年起持续记录 AI 工程师的崛起，有深厚积累。",
+      "core_thesis": "2026 年 AI 软件开发从提示转向代理自主执行，工程师角色转向规划、代码审查和评估，同时出现“暗工厂”与“微光工厂”等新范式，以及 token 成本管理问题。",
+      "deep_breakdown": [
+        {
+          "heading": "从提示到代理的演进",
+          "content": "自 2023 年开始记录 AI 工程师的崛起以来，软件开发经历了巨大转型。宽泛总结：2023 年是提示 LLM，2024 年出现 AI 编码工具如 Cursor 和 Windsurf，2025 年进入终端中的代理式开发。2026 年，像 Claude Code 和 Codex 这样的代理 harness 承担了更多后台杂活，AI 工程师的重心转向规划、代码审查和评估。同时出现了“软件工厂”，允许单个开发者同时控制多个代理。代理自主性的增加让工程师更雄心勃勃，甚至尝试从零重建某些 SaaS 产品。但也导致了 token-maxxing，下半年公司开始控制 AI 成本——尽管每工程师净支出仍在攀升。"
+        },
+        {
+          "heading": "编码代理进入后台“暗工厂”",
+          "content": "就在几个月前，大多数人还随身带着笔记本，把盖子微微打开，以便代理在我们休息时运行。现在，我们可以将整个工作负载卸载到代理，代理在自己的隔离计算机上运行，而不是你的电脑。换句话说，不用再一直开着笔记本了。这在很大程度上归功于 OpenAI 于 2025 年 5 月推出云 Codex，以及 Anthropic 于 2025 年 10 月将 Claude Code 带到 Web。"
+        },
+        {
+          "heading": "暗工厂与微光工厂",
+          "content": "当这种方法扩展到多个代理时，就出现了“软件工厂”这个词——成为年度流行语之一。一个以最少或无人输入运行的自主软件工厂被称为“暗工厂”，但 2026 年已经清楚，我们还没到那个地步。许多组织的现实是所谓的“微光工厂”，即人工输入被选择性地应用。在 7 月的 AI Engineer World's Fair 上，Tessl 的 Patrick Debois（DevOps 的创立者之一）解释说，微光工厂关乎风险管理。“不是所有功能都会自主化，”他说，“但你可以加大对审计的投入——比如溯源（谁改了代码）、验证器（检查代码是否有用以及何时失败），还要投资态势感知。”"
+        },
+        {
+          "heading": "生产数据与趋势清单",
+          "content": "领先工程组织的生产数据展示了后台代理今年的扩展程度：例如 Ramp 的 Inspect（其编码代理）的具体数字。文章随后列出了五大趋势，第一个已详述，其余四个涉及软件工厂的普及、token-maxxing 与成本控制、以及 AI 工程师角色演变等。作者欢迎读者在社交媒体上提名自己的趋势。"
+        }
+      ],
+      "key_quotes": [
+        {
+          "en": "Not all features will become autonomous. But you can invest more in auditing — like provenance, verifiers, and situational awareness as well.",
+          "zh": "不是所有功能都会自主化，但你可以加大对审计的投入——比如溯源、验证器，以及态势感知。"
+        }
+      ],
+      "reflection_question": "当代理在后台承担越来越多编码工作，工程师的核心竞争力将转向何处？如何在自己的团队中引入“微光工厂”模式，既享受自主性提升，又有效管理风险与成本？",
+      "glossary": [
+        {
+          "term": "agent harness",
+          "match": "agent harness",
+          "explain": "代理 harness，指为 AI 代理提供工具、环境和执行循环的框架，如 Claude Code、Codex。"
+        },
+        {
+          "term": "dark factory",
+          "match": "dark factory",
+          "explain": "暗工厂，指完全自主运行、无需人工干预的软件生产系统。"
+        },
+        {
+          "term": "dim factory",
+          "match": "dim factory",
+          "explain": "微光工厂，指仍需要选择性人工输入和审计的软件工厂。"
+        },
+        {
+          "term": "token-maxxing",
+          "match": "token-maxxing",
+          "explain": "指最大化利用 token 预算，通常指过度或不加节制地消耗 AI 模型的 token 导致成本飙升。"
+        }
+      ]
+    },
+    {
+      "id": "l2-4",
+      "category": "humanities",
+      "category_label": "人文社科与视野",
+      "title_zh": "我 2026 年最爱的 16 篇在线文章",
+      "title_en": "My 16 Favorite Online Articles of 2026",
+      "source": "The Honest Broker (Ted Gioia)",
+      "url": "https://www.honest-broker.com/p/my-16-favorite-online-articles-of",
+      "published": "2026-12-17",
+      "estimated_minutes": 15,
+      "rating": 4.0,
+      "why_worth_slow_reading": "这是一份年度精选，涵盖从绑架经历到歌剧退休、图书馆弃书、打水漂等多元主题，适合打开阅读视野并发现优质写作。Ted Gioia 每年 12 月都会推荐陌生作者的杰出作品。",
+      "core_thesis": "每年 12 月，Ted Gioia 分享他最喜欢的在线文章，覆盖广泛主题，旨在扩大作者受众并提供启发。读者可以从这份清单中接触到不同领域的优秀写作。",
+      "deep_breakdown": [
+        {
+          "heading": "推荐动机",
+          "content": "Ted Gioia 写道，每年 12 月他都会展示其他作家的作品。他们对他而言完全是陌生人，但每位作者都在过去十二个月里发表了卓越的文章。他分享这些作品，是为了扩大他们的读者群，并给读者带来愉悦、启发或鼓舞。今年的清单涵盖从打水漂到临终幻觉的广泛主题。他邀请读者在评论区补充建议。"
+        },
+        {
+          "heading": "几个代表性片段",
+          "content": "清单包括：Elizabeth Tsurkov 在《大西洋月刊》的《I Was Kidnapped by Idiots》，描述绑架者用电子烟向她脸上喷草莓味烟雾，试图恐吓她却适得其反；Andrew Potter 在 Opera Wire 的《Why I'm Retiring from Staged Opera at Age 43》，讲述歌剧行业合同收入停滞，而通胀使歌手所有成本翻了三倍，他连续 16 年做同样的数学计算，希望改变却从未发生；Sheila Liming 在《耶鲁评论》的《The End of Books》，描写 2018 年 6 月的一天，她目睹建筑装载机将成千上万本书倒入图书馆后面的绿色垃圾箱，那些书被“deaccessioned”（注销）；Kent Babb 在 ESPN 的《Secrets, Lies and Skimming Stones》，关于打水漂的故事。"
+        },
+        {
+          "heading": "阅读的意义",
+          "content": "这份清单提醒我们，在网络内容泛滥的时代，仍有许多陌生作者在认真写作，讲述真实而独特的故事。花时间阅读这些长文，不仅能短暂逃离算法推荐的信息茧房，还能获得对人性、职业与社会的深刻洞察。Ted Gioia 提供了付费订阅选项（每月仅 6 美元）以支持他的工作。"
+        }
+      ],
+      "key_quotes": [
+        {
+          "en": "They are total strangers to me, but each has published an article or essay of exceptional merit during the previous twelve months.",
+          "zh": "他们对我而言完全是陌生人，但每位作者都在过去十二个月里发表了卓越的文章。"
+        },
+        {
+          "en": "I did that maths every year for 16 years, hoping it would change. It never did….",
+          "zh": "我每年都做同样的数学计算，持续了 16 年，希望它会改变。它从未改变……"
+        }
+      ],
+      "reflection_question": "在信息过载的时代，我们如何有意识地寻找并阅读那些来自陌生作者的、真正有质量的长期写作？是否有某一篇偶然遇到的深度文章曾经改变了你的视角？",
+      "glossary": [
+        {
+          "term": "deaccessioned",
+          "match": "deaccessioned",
+          "explain": "图书馆术语，指将藏书从馆藏中永久移除并处置。"
+        },
+        {
+          "term": "premium subscription",
+          "match": "premium subscription",
+          "explain": "付费订阅，指用户为获取额外内容或支持创作者而支付的定期费用。"
+        }
+      ]
+    }
+  ]
+}
