@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Zero-dependency fetcher for Signal Desk first-hand English RSS/Atom & HN feeds.
 
+Extracts compact snapshots to data/raw/{date}.json AND gitignored full-text +
+candidate-image caches to data/cache/{date}.json for 2-stage deep compilation.
 Uses Python 3 standard library only.
 """
 
@@ -47,6 +49,34 @@ BLOCK_TAGS = {
     "pre",
 }
 DROP_TAGS = {"script", "style", "noscript", "svg", "iframe", "nav", "footer", "aside", "form", "button"}
+
+BAD_IMG_EXTS = (".mp3", ".m4a", ".wav", ".ogg", ".mp4", ".mov", ".webm", ".pdf", ".zip", ".svg", ".ico")
+IMAGE_EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".avif")
+BAD_IMG_KEYWORDS = (
+    "avatar",
+    "gravatar",
+    "logo",
+    "icon",
+    "favicon",
+    "emoji",
+    "pixel",
+    "tracker",
+    "tracking",
+    "beacon",
+    "1x1",
+    "spacer",
+    "badge",
+    "button",
+    "subscribe",
+    "sponsor",
+    "advert",
+    "doubleclick",
+    "share",
+    "profile-pic",
+    "author",
+    "substack-app",
+)
+TINY_SUBSTACK_WIDTHS = ("w_36", "w_48", "w_64", "w_100", "w_144")
 
 
 class _TextExtractor(HTMLParser):
@@ -96,6 +126,178 @@ class _TextExtractor(HTMLParser):
         return "\n".join(lines)
 
 
+def _parse_dim(raw: str | None) -> int | None:
+    if not raw:
+        return None
+    m = re.search(r"\d+", str(raw))
+    return int(m.group(0)) if m else None
+
+
+def is_good_image_url(
+    url: str,
+    alt: str = "",
+    width: str | None = None,
+    height: str | None = None,
+) -> bool:
+    u = (url or "").strip()
+    if not re.match(r"^https?://", u, flags=re.I):
+        return False
+    low_u = u.lower()
+    low_alt = (alt or "").lower()
+    path = urllib.parse.urlsplit(low_u).path
+    if any(path.endswith(ext) for ext in BAD_IMG_EXTS):
+        return False
+    if any(kw in low_u for kw in BAD_IMG_KEYWORDS) or any(kw in low_alt for kw in BAD_IMG_KEYWORDS):
+        return False
+    if any(tok in low_u for tok in TINY_SUBSTACK_WIDTHS):
+        return False
+    w = _parse_dim(width)
+    h = _parse_dim(height)
+    if w is not None and 0 < w < 220:
+        return False
+    if h is not None and 0 < h < 140:
+        return False
+    return True
+
+
+class _ImageExtractor(HTMLParser):
+    def __init__(self, base_url: str) -> None:
+        super().__init__(convert_charrefs=True)
+        self.base_url = base_url
+        self.article_depth = 0
+        self.skip_depth = 0
+        self.in_figure = False
+        self.in_caption = False
+        self.cur_fig_imgs: list[dict] = []
+        self.cur_cap_parts: list[str] = []
+        self.og_images: list[dict] = []
+        self.article_images: list[dict] = []
+        self.other_images: list[dict] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        t = tag.lower()
+        d = {k.lower(): (v or "") for k, v in attrs}
+
+        if t == "meta":
+            prop = d.get("property", "").lower()
+            name = d.get("name", "").lower()
+            content = d.get("content", "").strip()
+            if content and (prop == "og:image" or name == "twitter:image"):
+                resolved = urllib.parse.urljoin(self.base_url, content)
+                if is_good_image_url(resolved):
+                    self.og_images.append({"url": resolved, "alt": "", "caption": ""})
+            return
+
+        if t in ("nav", "header", "footer", "aside", "form", "script", "style", "noscript"):
+            self.skip_depth += 1
+            return
+
+        if t in ("article", "main"):
+            self.article_depth += 1
+
+        if t == "figure":
+            self.in_figure = True
+            self.cur_fig_imgs = []
+            self.cur_cap_parts = []
+            return
+
+        if t == "figcaption" and self.in_figure:
+            self.in_caption = True
+            return
+
+        if t == "img" and self.skip_depth == 0:
+            src = (
+                d.get("src")
+                or d.get("data-src")
+                or d.get("data-lazy-src")
+                or d.get("data-original")
+                or ""
+            ).strip()
+            if not src or src.startswith("data:"):
+                return
+            resolved = urllib.parse.urljoin(self.base_url, src)
+            alt = re.sub(r"\s+", " ", d.get("alt", "")).strip()[:160]
+            if not is_good_image_url(resolved, alt=alt, width=d.get("width"), height=d.get("height")):
+                return
+            entry = {"url": resolved, "alt": alt, "caption": ""}
+            if self.in_figure:
+                self.cur_fig_imgs.append(entry)
+            if self.article_depth > 0:
+                self.article_images.append(entry)
+            else:
+                self.other_images.append(entry)
+
+    def handle_data(self, data: str) -> None:
+        if self.in_caption and self.skip_depth == 0:
+            self.cur_cap_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        t = tag.lower()
+        if t in ("nav", "header", "footer", "aside", "form", "script", "style", "noscript"):
+            if self.skip_depth > 0:
+                self.skip_depth -= 1
+            return
+        if t in ("article", "main") and self.article_depth > 0:
+            self.article_depth -= 1
+        if t == "figcaption":
+            self.in_caption = False
+            cap = re.sub(r"\s+", " ", "".join(self.cur_cap_parts)).strip()[:200]
+            if cap:
+                for img in self.cur_fig_imgs:
+                    img["caption"] = cap
+        if t == "figure":
+            self.in_figure = False
+            self.cur_fig_imgs = []
+            self.cur_cap_parts = []
+
+
+def extract_images_from_html(
+    raw_html: str,
+    base_url: str,
+    prefer_article: bool = False,
+    max_images: int = 8,
+) -> list[dict]:
+    if not raw_html:
+        return []
+    parser = _ImageExtractor(base_url=base_url)
+    try:
+        parser.feed(raw_html)
+        parser.close()
+    except Exception:
+        pass
+
+    ordered: list[dict] = []
+    if prefer_article:
+        ordered.extend(parser.article_images)
+        if len(ordered) < 2:
+            ordered.extend(parser.og_images)
+        if not ordered:
+            ordered.extend(parser.other_images)
+    else:
+        ordered.extend(parser.article_images)
+        ordered.extend(parser.other_images)
+        if len(ordered) < 2:
+            ordered.extend(parser.og_images)
+
+    deduped: list[dict] = []
+    seen: set[str] = set()
+    for item in ordered:
+        u = item.get("url", "").strip()
+        if not u or u in seen:
+            continue
+        seen.add(u)
+        deduped.append(
+            {
+                "url": u,
+                "alt": (item.get("alt") or "").strip(),
+                "caption": (item.get("caption") or "").strip(),
+            }
+        )
+        if len(deduped) >= max_images:
+            break
+    return deduped
+
+
 def strip_html(raw_html: str, drop_layout: bool = False) -> str:
     if not raw_html:
         return ""
@@ -140,7 +342,6 @@ def parse_timestamp(raw: str | None) -> dt.datetime | None:
     raw = raw.strip()
     if not raw:
         return None
-    # Try ISO 8601 first
     iso_candidate = raw.replace("Z", "+00:00")
     try:
         parsed = dt.datetime.fromisoformat(iso_candidate)
@@ -149,7 +350,6 @@ def parse_timestamp(raw: str | None) -> dt.datetime | None:
         return parsed.astimezone(dt.timezone.utc)
     except ValueError:
         pass
-    # Try RFC 2822
     try:
         parsed = email.utils.parsedate_to_datetime(raw)
         if parsed is not None:
@@ -158,7 +358,6 @@ def parse_timestamp(raw: str | None) -> dt.datetime | None:
             return parsed.astimezone(dt.timezone.utc)
     except (TypeError, ValueError):
         pass
-    # Try plain YYYY-MM-DD
     m = re.search(r"(\d{4})-(\d{2})-(\d{2})", raw)
     if m:
         return dt.datetime(int(m.group(1)), int(m.group(2)), int(m.group(3)), tzinfo=dt.timezone.utc)
@@ -171,7 +370,7 @@ def iso_utc(ts: dt.datetime | None) -> str:
     return ts.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def http_get_bytes(url: str, timeout: int = 10) -> tuple[bytes, str]:
+def http_get_bytes(url: str, timeout: int = 15) -> tuple[bytes, str]:
     ctx = ssl.create_default_context()
     req = urllib.request.Request(
         url,
@@ -193,9 +392,10 @@ def http_get_bytes(url: str, timeout: int = 10) -> tuple[bytes, str]:
         return data, charset
 
 
-def parse_hn_algolia(feed: dict, data: bytes, now_utc: dt.datetime, limit: int) -> list[dict]:
+def parse_hn_algolia(feed: dict, data: bytes, now_utc: dt.datetime, limit: int) -> tuple[list[dict], dict[str, dict]]:
     payload = json.loads(data.decode("utf-8", errors="replace"))
     items: list[dict] = []
+    cache_entries: dict[str, dict] = {}
     for hit in payload.get("hits", [])[:limit]:
         title = (hit.get("title") or "").strip()
         object_id = str(hit.get("objectID") or "").strip()
@@ -211,7 +411,8 @@ def parse_hn_algolia(feed: dict, data: bytes, now_utc: dt.datetime, limit: int) 
         excerpt_parts = [f"Hacker News 热度：{points} points · {num_comments} comments"]
         if story_text:
             excerpt_parts.append(story_text)
-        excerpt = "\n".join(excerpt_parts)[:1800]
+        full_text = "\n".join(excerpt_parts)
+        excerpt = full_text[:3200]
         items.append(
             {
                 "feed_id": feed["id"],
@@ -226,9 +427,13 @@ def parse_hn_algolia(feed: dict, data: bytes, now_utc: dt.datetime, limit: int) 
                 "num_comments": num_comments,
                 "word_count_estimate": len(story_text.split()) if story_text else 0,
                 "excerpt": excerpt,
+                "images": [],
             }
         )
-    return items
+        cu = canonical_url(url)
+        if cu and story_text:
+            cache_entries[cu] = {"text": full_text[:28000], "images": []}
+    return items, cache_entries
 
 
 def _find_child_texts(node: ET.Element) -> dict[str, list[ET.Element]]:
@@ -270,8 +475,32 @@ def _extract_entry_url(children: dict[str, list[ET.Element]]) -> str:
     return _first_text(children, ("guid", "id"))
 
 
-def parse_rss_or_atom(feed: dict, data: bytes, now_utc: dt.datetime, limit: int) -> list[dict]:
-    # Some feeds have leading whitespace or BOM before XML declaration
+def _extract_media_images(children: dict[str, list[ET.Element]], base_url: str) -> list[dict]:
+    found: list[dict] = []
+    for key in ("enclosure", "content", "thumbnail"):
+        for el in children.get(key, []):
+            tag_raw = el.tag.lower()
+            if key == "content" and "media" not in tag_raw:
+                continue
+            media_url = (el.attrib.get("url") or "").strip()
+            if not media_url:
+                continue
+            mtype = (el.attrib.get("type") or "").lower()
+            resolved = urllib.parse.urljoin(base_url, media_url)
+            path = urllib.parse.urlsplit(resolved.lower()).path
+            is_img_type = mtype.startswith("image/") or any(path.endswith(ext) for ext in IMAGE_EXTS)
+            if not is_img_type:
+                continue
+            if is_good_image_url(
+                resolved,
+                width=el.attrib.get("width"),
+                height=el.attrib.get("height"),
+            ):
+                found.append({"url": resolved, "alt": "", "caption": ""})
+    return found
+
+
+def parse_rss_or_atom(feed: dict, data: bytes, now_utc: dt.datetime, limit: int) -> tuple[list[dict], dict[str, dict]]:
     text = data.decode("utf-8", errors="replace").lstrip("\ufeff \t\r\n")
     root = ET.fromstring(text)
     entries: list[ET.Element] = []
@@ -280,6 +509,7 @@ def parse_rss_or_atom(feed: dict, data: bytes, now_utc: dt.datetime, limit: int)
             entries.append(elem)
 
     items: list[dict] = []
+    cache_entries: dict[str, dict] = {}
     for entry in entries[: max(limit * 3, limit)]:
         children = _find_child_texts(entry)
         title = strip_html(_first_text(children, ("title",)))
@@ -290,7 +520,6 @@ def parse_rss_or_atom(feed: dict, data: bytes, now_utc: dt.datetime, limit: int)
         ts = parse_timestamp(ts_raw)
         age_hours = max(0.0, round((now_utc - ts).total_seconds() / 3600.0, 1)) if ts else None
 
-        # Choose richest text: content:encoded (local name "encoded") > content > description > summary
         rich_candidates = []
         for key in ("encoded", "content", "description", "summary"):
             for el in children.get(key, []):
@@ -301,6 +530,19 @@ def parse_rss_or_atom(feed: dict, data: bytes, now_utc: dt.datetime, limit: int)
         cleaned = strip_html(best_raw)
         word_count = len(cleaned.split())
         excerpt = cleaned[:3200]
+
+        media_imgs = _extract_media_images(children, url)
+        html_imgs = extract_images_from_html(best_raw, url, prefer_article=False, max_images=10)
+        merged_imgs: list[dict] = []
+        seen_img: set[str] = set()
+        for img in html_imgs + media_imgs:
+            u = img.get("url", "").strip()
+            if u and u not in seen_img:
+                seen_img.add(u)
+                merged_imgs.append(img)
+            if len(merged_imgs) >= 10:
+                break
+
         items.append(
             {
                 "feed_id": feed["id"],
@@ -313,29 +555,35 @@ def parse_rss_or_atom(feed: dict, data: bytes, now_utc: dt.datetime, limit: int)
                 "age_hours": age_hours,
                 "word_count_estimate": word_count,
                 "excerpt": excerpt,
+                "images": merged_imgs[:4],
             }
         )
+        cu = canonical_url(url)
+        if cu:
+            cache_entries[cu] = {
+                "text": cleaned[:28000],
+                "images": merged_imgs[:10],
+            }
         if len(items) >= limit:
             break
-    return items
+    return items, cache_entries
 
 
-def fetch_one_feed(feed: dict, now_utc: dt.datetime, limit: int) -> tuple[dict, list[dict], str | None]:
+def fetch_one_feed(feed: dict, now_utc: dt.datetime, limit: int) -> tuple[dict, list[dict], dict[str, dict], str | None]:
     try:
         data, _charset = http_get_bytes(feed["url"], timeout=15)
         if feed.get("type") == "hn_algolia":
-            items = parse_hn_algolia(feed, data, now_utc, limit)
+            items, cache_entries = parse_hn_algolia(feed, data, now_utc, limit)
         else:
-            items = parse_rss_or_atom(feed, data, now_utc, limit)
-        return feed, items, None
+            items, cache_entries = parse_rss_or_atom(feed, data, now_utc, limit)
+        return feed, items, cache_entries, None
     except Exception as exc:
-        return feed, [], str(exc)
+        return feed, [], {}, str(exc)
 
 
-def fetch_article_text(url: str, max_chars: int = 12000) -> str:
+def fetch_article_bundle(url: str, max_chars: int = 26000, max_images: int = 8) -> dict:
     data, charset = http_get_bytes(url, timeout=15)
     raw_html = data.decode(charset, errors="replace")
-    # Prefer <article> or <main> if present and substantial
     article_match = re.search(r"<article\b[^>]*>(.*?)</article>", raw_html, flags=re.I | re.S)
     main_match = re.search(r"<main\b[^>]*>(.*?)</main>", raw_html, flags=re.I | re.S)
     best_html = raw_html
@@ -343,8 +591,13 @@ def fetch_article_text(url: str, max_chars: int = 12000) -> str:
         best_html = article_match.group(1)
     elif main_match and len(main_match.group(1)) > 800:
         best_html = main_match.group(1)
-    text = strip_html(best_html, drop_layout=True)
-    return text[:max_chars]
+    text = strip_html(best_html, drop_layout=True)[:max_chars]
+    images = extract_images_from_html(raw_html, url, prefer_article=True, max_images=max_images)
+    return {"text": text, "images": images}
+
+
+def fetch_article_text(url: str, max_chars: int = 12000) -> str:
+    return fetch_article_bundle(url, max_chars=max_chars, max_images=0)["text"]
 
 
 def main() -> None:
@@ -373,6 +626,7 @@ def main() -> None:
     max_age_hours = args.days * 24.0
 
     all_items: list[dict] = []
+    cache_articles: dict[str, dict] = {}
     succeeded = 0
     failed = 0
     feed_status: list[dict] = []
@@ -380,7 +634,7 @@ def main() -> None:
     with ThreadPoolExecutor(max_workers=12) as pool:
         futures = [pool.submit(fetch_one_feed, f, now_utc, args.limit_per_feed) for f in enabled_feeds]
         for fut in as_completed(futures):
-            feed, items, err = fut.result()
+            feed, items, feed_cache, err = fut.result()
             if err:
                 failed += 1
                 print(f"[FAIL] {feed['name']}: {err}", file=sys.stderr)
@@ -393,11 +647,18 @@ def main() -> None:
                     age = item.get("age_hours")
                     if age is None or age <= max_age_hours:
                         all_items.append(item)
+                        cu = canonical_url(item["url"])
+                        if cu and cu in feed_cache:
+                            existing_c = cache_articles.get(cu)
+                            new_c = feed_cache[cu]
+                            if not existing_c or len(new_c.get("text", "")) > len(existing_c.get("text", "")):
+                                cache_articles[cu] = new_c
+                            elif len(new_c.get("images", [])) > len(existing_c.get("images", [])):
+                                existing_c["images"] = new_c["images"]
                         kept += 1
                 print(f"[ OK ] {feed['name']}: {kept}/{len(items)} items kept", file=sys.stderr)
                 feed_status.append({"id": feed["id"], "name": feed["name"], "status": "ok", "kept": kept})
 
-    # Deduplicate by canonical URL, keeping item with richer excerpt or discussion_url
     deduped: dict[str, dict] = {}
     for item in all_items:
         key = canonical_url(item["url"])
@@ -412,6 +673,8 @@ def main() -> None:
             if new_score > existing_score:
                 if existing.get("discussion_url") and not item.get("discussion_url"):
                     item["discussion_url"] = existing["discussion_url"]
+                if not item.get("images") and existing.get("images"):
+                    item["images"] = existing["images"]
                 deduped[key] = item
 
     final_items = list(deduped.values())
@@ -433,8 +696,17 @@ def main() -> None:
         "items": final_items,
     }
     out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    cache_path = ROOT / "data" / "cache" / f"{args.date}.json"
+    cache_path.parent.mkdir(parents=True, exist_ok=True)
+    cache_path.write_text(
+        json.dumps({"date": args.date, "articles": cache_articles}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
     print(
-        f"Done: {succeeded}/{len(enabled_feeds)} feeds succeeded, {failed} failed, {len(final_items)} unique items -> {out_path}",
+        f"Done: {succeeded}/{len(enabled_feeds)} feeds succeeded, {failed} failed, "
+        f"{len(final_items)} unique items ({len(cache_articles)} cached) -> {out_path}",
         file=sys.stderr,
     )
 

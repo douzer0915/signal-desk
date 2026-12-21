@@ -59,6 +59,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       --warn-soft: rgba(255, 149, 0, 0.12);
       --star-fill: #E8960C;
       --star-empty: rgba(60, 60, 67, 0.16);
+      --fig-bg: #FAFAFC;
 
       /* 4 Distinct Vivid Apple Domain Colors */
       --cat-ai: #0066CC;
@@ -98,6 +99,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       --warn-soft: rgba(255, 159, 10, 0.18);
       --star-fill: #F5B027;
       --star-empty: rgba(235, 235, 245, 0.20);
+      --fig-bg: #F4F4F6;
 
       --cat-ai: #60B0FF;
       --cat-ai-bg: rgba(10, 132, 255, 0.22);
@@ -698,10 +700,79 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       color: var(--ink);
     }
     .prose-section p {
-      margin: 0;
+      margin: 0 0 18px;
       font-size: 17px;
       line-height: 1.92;
       color: var(--ink-body);
+    }
+    .prose-section p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    /* Editorial Inline Figures & Charts */
+    .article-figure {
+      margin: 26px 0 30px;
+    }
+    .article-figure-frame {
+      background: var(--fig-bg);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .article-figure-frame img {
+      display: block;
+      max-width: 100%;
+      max-height: 520px;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 8px;
+      cursor: zoom-in;
+    }
+    .article-figcaption {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Click-to-Zoom Lightbox */
+    .img-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .img-lightbox.open {
+      display: flex;
+    }
+    .img-lightbox img {
+      max-width: 92vw;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+    .img-lightbox-cap {
+      margin-top: 12px;
+      max-width: 820px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: center;
     }
 
     /* Inline Jargon Annotation Button */
@@ -984,6 +1055,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     <p id="termPopBody" class="term-pop-body"></p>
   </div>
 
+  <!-- Image Click-to-Zoom Lightbox -->
+  <div id="imgLightbox" class="img-lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <img id="imgLightboxImg" alt="" referrerpolicy="no-referrer" />
+    <div id="imgLightboxCap" class="img-lightbox-cap"></div>
+  </div>
+
   <script id="digests-data" type="application/json">__DIGESTS_JSON__</script>
   <script>
     (function () {
@@ -1147,6 +1224,45 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const termPopTitle = document.getElementById("termPopTitle");
       const termPopBody = document.getElementById("termPopBody");
       const termPopClose = document.getElementById("termPopClose");
+      const imgLightbox = document.getElementById("imgLightbox");
+      const imgLightboxImg = document.getElementById("imgLightboxImg");
+      const imgLightboxCap = document.getElementById("imgLightboxCap");
+
+      function closeLightbox() {
+        imgLightbox.classList.remove("open");
+        imgLightboxImg.removeAttribute("src");
+        imgLightboxCap.textContent = "";
+      }
+
+      function openLightbox(src, caption) {
+        const safe = safeUrl(src);
+        if (!safe || safe === "#") return;
+        imgLightboxImg.src = safe;
+        imgLightboxImg.alt = caption || "";
+        imgLightboxCap.textContent = caption || "";
+        imgLightboxCap.style.display = caption ? "block" : "none";
+        imgLightbox.classList.add("open");
+      }
+
+      imgLightbox.addEventListener("click", closeLightbox);
+
+      function renderFigureHtml(img) {
+        if (!img || !img.url) return "";
+        const safe = safeUrl(img.url);
+        if (!safe || safe === "#") return "";
+        const cap = String(img.caption || "").trim();
+        return (
+          '<figure class="article-figure">' +
+            '<div class="article-figure-frame">' +
+              '<img src="' + escapeHtml(safe) + '" alt="' + escapeHtml(cap) + '" ' +
+              'loading="lazy" decoding="async" referrerpolicy="no-referrer" ' +
+              'data-zoom-src="' + escapeHtml(safe) + '" data-zoom-cap="' + escapeHtml(cap) + '" ' +
+              'onerror="var f=this.closest(\\'figure\\');if(f)f.remove();" />' +
+            "</div>" +
+            (cap ? '<figcaption class="article-figcaption">' + escapeHtml(cap) + "</figcaption>" : "") +
+          "</figure>"
+        );
+      }
 
       function itemKey(date, id) {
         return date + "::" + id;
@@ -1497,15 +1613,26 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           : "";
 
         if (entry.kind === "l1") {
+          const l1Imgs = Array.isArray(it.images) ? it.images.filter(function (x) { return x && x.url; }) : [];
           let bodyHtml = "";
           if (Array.isArray(it.paragraphs) && it.paragraphs.length) {
-            bodyHtml = it.paragraphs.map(function (p) {
-              return '<p class="prose-para">' + renderAnnotatedHtml(p, activeGlossary) + "</p>";
-            }).join("");
+            it.paragraphs.forEach(function (p, pi) {
+              bodyHtml += '<p class="prose-para">' + renderAnnotatedHtml(p, activeGlossary) + "</p>";
+              if (pi === 0 && l1Imgs[0]) bodyHtml += renderFigureHtml(l1Imgs[0]);
+              if (pi === 1 && l1Imgs[1]) bodyHtml += renderFigureHtml(l1Imgs[1]);
+            });
+            if (it.paragraphs.length === 1 && l1Imgs[1]) {
+              bodyHtml += renderFigureHtml(l1Imgs[1]);
+            }
+            for (let li = 2; li < l1Imgs.length; li++) {
+              bodyHtml += renderFigureHtml(l1Imgs[li]);
+            }
           } else {
             bodyHtml =
               '<p class="prose-para">' + renderAnnotatedHtml(it.what_is_new || "", activeGlossary) + "</p>" +
-              '<p class="prose-para">' + renderAnnotatedHtml(it.why_better || "", activeGlossary) + "</p>";
+              (l1Imgs[0] ? renderFigureHtml(l1Imgs[0]) : "") +
+              '<p class="prose-para">' + renderAnnotatedHtml(it.why_better || "", activeGlossary) + "</p>" +
+              (l1Imgs[1] ? renderFigureHtml(l1Imgs[1]) : "");
           }
           const takeawayHtml = it.takeaway_for_me
             ? '<div class="callout-card blue"><h3 class="callout-title">延伸观察</h3><p>' + escapeHtml(it.takeaway_for_me) + "</p></div>"
@@ -1522,11 +1649,28 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               takeawayHtml +
             "</article>";
         } else {
+          const secImgUrls = {};
+          sections.forEach(function (sec) {
+            if (sec && sec.image && sec.image.url) secImgUrls[sec.image.url] = true;
+          });
+          const coverHtml = it.cover_image && it.cover_image.url && !secImgUrls[it.cover_image.url]
+            ? renderFigureHtml(it.cover_image)
+            : "";
           const sectionsHtml = sections.map(function (sec, i) {
+            const paras = String(sec.content || "")
+              .split(/\\n+/)
+              .map(function (s) { return s.trim(); })
+              .filter(Boolean)
+              .map(function (p) {
+                return '<p class="prose-para">' + renderAnnotatedHtml(p, activeGlossary) + "</p>";
+              })
+              .join("");
+            const secFig = sec.image ? renderFigureHtml(sec.image) : "";
             return (
               '<section id="sec-' + i + '" class="prose-section">' +
                 "<h2>" + escapeHtml(sec.heading) + "</h2>" +
-                "<p>" + renderAnnotatedHtml(sec.content, activeGlossary) + "</p>" +
+                paras +
+                secFig +
               "</section>"
             );
           }).join("");
@@ -1552,6 +1696,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               '<hr class="article-rule" />' +
               '<p class="core-thesis">' + renderAnnotatedHtml(it.core_thesis, activeGlossary) + "</p>" +
               '<div class="reason-box">' + escapeHtml(it.why_worth_slow_reading) + "</div>" +
+              coverHtml +
               sectionsHtml +
               '<hr class="end-rule" />' +
               '<div class="callout-card warm">' +
@@ -1566,6 +1711,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           tocToolbarBtn.classList.toggle("active", tocOpen);
           tocToolbarBtn.setAttribute("aria-expanded", tocOpen ? "true" : "false");
         }
+
+        // Bind click-to-zoom on inline figures
+        readerContent.querySelectorAll("[data-zoom-src]").forEach(function (imgEl) {
+          imgEl.addEventListener("click", function () {
+            openLightbox(imgEl.dataset.zoomSrc, imgEl.dataset.zoomCap || "");
+          });
+        });
 
         // Bind inline hover + click jargon annotations
         readerContent.querySelectorAll(".term-inline").forEach(function (btn) {
@@ -1601,6 +1753,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       document.addEventListener("keydown", function (ev) {
         if (ev.key === "Escape") {
+          closeLightbox();
           closeDateMenu();
           closeTermPopover();
           if (tocOpen) setTocOpen(false);
